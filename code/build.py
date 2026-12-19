@@ -668,6 +668,21 @@ CLOSER_CSS = """/* contact: the closing band */
 """
 out = out.replace(_old.group(0), CLOSER_CSS.replace("@@UI@@", BASE + "ui/"))
 
+# 21. home carousel: the fade and blur where the next card peeks in are retired. The card now simply runs off the scroller's edge.
+_n = len(out)
+out = re.sub(r"/\* where the next card peeks in, it dissolves instead of being sliced \*/\n#jf \.carousel \{ --fade:.*\n", "", out, count=1)
+out = re.sub(r"/\* over the same stretch the card also goes out of focus:.*\n", "", out, count=1)
+out = re.sub(r"#jf \.carwrap::after \{.*\n  -webkit-backdrop-filter:.*\n", "", out, count=1)
+must("@media (max-width: 760px) { #jf .carwrap::after { right: -20px; } }\n", "")
+assert 'backdrop-filter: blur(16px)' not in out and '--fade' not in out and len(out) < _n
+#     With the fade gone the scroller can't stop 48px past the column (the card would be sliced in the middle of the white), so it now
+#     runs the full width of the white card and the cards bleed off its edges. --bleed = distance from the text column to the viewport edge.
+BLEED_CSS = """
+#jf .card { overflow: clip; }
+#jf .carousel.carousel { --bleed: calc((100vw - min(100vw - 4 * var(--inset), max(1240px, 68vw))) / 2 + clamp(18px, 4vw, 56px)); margin-inline: calc(-1 * var(--bleed)); padding-inline: var(--bleed); scroll-padding-left: var(--bleed); }
+"""
+must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect-ratio: 16 / 10; }\n" + BLEED_CSS)
+
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
 print('wrote', name, len(out), 'chars (+%d)' % (len(out) - len(src)))
