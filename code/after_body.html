@@ -772,8 +772,9 @@ window.JF_DATA = {
     return '<footer class="foot"><a href="/" aria-label="Francisco, home">' + wm('Francisco') + '</a><span>© ' + new Date().getFullYear() + ' Jerrell Dante\' Francisco · Cincinnati, OH</span>' +
       '<nav aria-label="Elsewhere"><a class="ulink" href="mailto:' + D.email + '">Email</a><a class="ulink" href="' + D.linkedin + '" target="_blank" rel="noopener">LinkedIn</a><a class="ulink" href="' + D.behance + '" target="_blank" rel="noopener">Behance</a><a class="ulink" href="' + D.resume + '" target="_blank" rel="noopener">Resume</a></nav></footer>';
   }
+  function closer(h, spaced) { return '</div><div class="closer' + (spaced ? ' sp' : '') + '"><div class="wrap">' + contactBlock(h) + footer(); }
   function contactBlock(h, spaced) {
-    return '<section class="sec" id="contact"' + (spaced ? '' : ' style="padding-top:0"') + '><div class="contact rv"><div class="eyebrow">Contact</div><i class="orn" aria-hidden="true"></i><h2 class="h2">' + esc(h || "Reach out, I'd love to collaborate.") + '</h2>' +
+    return '<section class="sec" id="contact"' + (spaced ? '' : ' style="padding-top:0"') + '><div class="contact rv"><div class="eyebrow">Contact</div><h2 class="h2">' + esc(h || "Got something nobody asked for? Let's make it.") + '</h2>' +
       '<div class="email"><code>' + D.email + '</code><button class="pill ghost" type="button" data-copy="' + D.email + '">Copy</button></div>' +
       '<div class="links"><a class="ulink" href="mailto:' + D.email + '">Email me</a><a class="ulink" href="' + D.linkedin + '" target="_blank" rel="noopener">LinkedIn</a><a class="ulink" href="' + D.behance + '" target="_blank" rel="noopener">Behance</a><a class="ulink" href="' + D.resume + '" target="_blank" rel="noopener">Resume</a></div></div></section>';
   }
@@ -820,7 +821,7 @@ window.JF_DATA = {
       '<section class="sec about" id="about"><div class="rv"><div class="eyebrow">About</div><h2 class="h2">I\'m Jerrell Dante\' Francisco.</h2><p class="lead">' + esc(h.bio) + '</p>' +
       '<div class="who"><img src="https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/assets/ui/portrait_av.jpg" alt="Portrait of Jerrell Francisco" width="64" height="64" loading="lazy"><a class="pill ghost" href="/aboutme">More about me <span class="arr">→</span></a></div></div>' +
       '<div class="stats rv">' + h.stats.map(function (s) { return '<div class="stat"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>'; }).join('') + '</div></section>' +
-      contactBlock() + footer() + '</div></main>';
+      closer() + '</div></main>';
   }
 
   function work() {
@@ -828,7 +829,7 @@ window.JF_DATA = {
       '<section class="cs-head"><div class="metarow"><span class="eyebrow">Work</span><span class="rule"></span><span class="idx">' + ORDER.length + ' projects</span></div>' +
       '<h1 class="display">Brand, campaign and UI/UX for the worlds people already love.</h1><p class="category">Entertainment e-commerce for Warner Bros. and Legendary, campaign work for two heritage aloha brands, festival identities, a concept drink brand and an ongoing poster practice.</p></section>' +
       '<section class="sec tight"><div class="board">' + ORDER.map(function (k) { return tile(k); }).join('') + '</div></section>' +
-      contactBlock() + footer() + '</div></main></div>';
+      closer() + '</div></main></div>';
   }
 
   function factsList(p) {
@@ -890,7 +891,7 @@ window.JF_DATA = {
       if (o.gallery) out += '<section class="deliv" style="margin-top:clamp(28px,4vw,48px)"><div class="metarow"><span class="eyebrow">On the day</span><span class="rule"></span></div><div class="posters" style="columns:3 240px">' + o.gallery.map(function (x) { return fig(x, 'Into The Woods Fest 2024 — on the day', '(max-width: 760px) 50vw, 420px'); }).join('') + '</div></section>';
     }
     out += '<a class="next" href="' + href(nk) + '">' + img(np.heroImg || np.cover, '', '(max-width: 760px) 100vw, 1240px', '', false, np.heroImg ? null : np.focus) + '<div><div class="eyebrow">Next project</div><h2>' + esc(np.name) + '</h2></div><span class="round" aria-hidden="true">' + ARROW + '</span></a>';
-    out += contactBlock(p.cta || "Like what you see? Let's talk.", true) + footer() + '</div></main></div>';
+    out += closer(p.cta || "Like what you see? Let's talk.", true) + '</div></main></div>';
     return out;
   }
 
@@ -905,7 +906,7 @@ window.JF_DATA = {
       '<div class="body rv" style="font-size:clamp(17px,1.35vw,19px)">' + a.body.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div></section>' +
       '<section class="mosaic">' + a.photos.map(function (x) { return fig(x, 'Life outside the studio: running, baking and Cincinnati', '(max-width: 760px) 50vw, 300px'); }).join('') + '</section>' +
       '<section class="sec"><div class="head-row"><div><div class="eyebrow">Selected work</div><h2 class="h2">Start with these.</h2></div><a class="pill ghost" href="/work">All work <span class="arr">→</span></a></div><div class="board">' + ['snow', 'itw', 'levain', 'legendary'].map(function (k) { return tile(k); }).join('') + '</div></section>' +
-      contactBlock() + footer() + '</div></main></div>';
+      closer() + '</div></main></div>';
   }
 
   function contact() {
@@ -1326,29 +1327,27 @@ function fitPairs(scope) {
 }
 @media (max-width: 420px) { #jf .hdr nav { font-size: 28px; } #jf .hdr .mark svg { height: 16px; } #jf .hdr .util .pill { padding: 0 11px; } }
 
-/* contact: the prestige block */
-#jf .contact { position: relative; isolation: isolate; overflow: hidden; color: var(--paper); border-radius: var(--frame-r, 22px); padding: clamp(64px, 8vw, 128px) clamp(24px, 6vw, 88px) clamp(60px, 7.4vw, 116px);
-  background: #15120f url(https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/assets/ui/satin_ink.jpg) center / cover;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), inset 0 0 0 1px rgba(201,162,75,.22), inset 0 30px 80px -30px rgba(0,0,0,.85), inset 0 -40px 90px -40px rgba(0,0,0,.8), 0 30px 60px -40px rgba(0,0,0,.6); }
-#jf .contact::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background-image: radial-gradient(circle, rgba(214,180,100,.34) 0 1.1px, transparent 1.7px), repeating-linear-gradient(45deg, rgba(201,162,75,.085) 0 1px, transparent 1px 34px), repeating-linear-gradient(-45deg, rgba(201,162,75,.085) 0 1px, transparent 1px 34px);
-  background-size: 48.08px 48.08px, auto, auto; background-position: center;
-  -webkit-mask-image: radial-gradient(ellipse 62% 78% at 50% 50%, transparent 46%, #000 100%); mask-image: radial-gradient(ellipse 62% 78% at 50% 50%, transparent 46%, #000 100%); }
-#jf .contact::after { content: ''; position: absolute; inset: 12px; z-index: -1; pointer-events: none; border-radius: calc(var(--frame-r, 22px) - 10px); border: 1px solid rgba(201,162,75,.3); box-shadow: inset 0 0 0 1px rgba(0,0,0,.35); }
-#jf .contact .eyebrow { color: var(--gold); letter-spacing: .32em; margin-bottom: 0; }
-#jf .contact .orn { display: block; width: min(220px, 50%); height: 9px; margin: 22px auto clamp(26px, 3vw, 40px); background: linear-gradient(90deg, transparent, rgba(201,162,75,.75) 30%, rgba(201,162,75,.75) 42%, transparent 42%, transparent 58%, rgba(201,162,75,.75) 58%, rgba(201,162,75,.75) 70%, transparent) center / 100% 1px no-repeat; position: relative; }
-#jf .contact .orn::after { content: ''; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; transform: translate(-50%, -50%) rotate(45deg); background: var(--gold); box-shadow: 0 0 0 3px rgba(201,162,75,.18); }
-#jf .contact .h2 { color: #f7f0ea; font-size: clamp(34px, 4.8vw, 72px); line-height: 1.04; letter-spacing: -.005em; max-width: 20ch; text-wrap: balance; text-shadow: 0 2px 30px rgba(0,0,0,.5); }
+/* contact: the closing band */
+#jf .closer { position: relative; isolation: isolate; overflow: hidden; color: var(--paper); border-radius: 0 0 var(--radius) var(--radius);
+  background: linear-gradient(rgba(21,18,15,.3), rgba(21,18,15,.3)), #15120f url(https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/assets/ui/satin_ink.jpg) center / cover; }
+#jf .closer.sp { margin-top: clamp(56px, 8vw, 112px); }
+#jf .closer .sec { padding-block: 0; }
+#jf .contact { background: none; border-radius: 0; color: var(--paper); padding: clamp(88px, 10.5vw, 176px) 0 clamp(76px, 9vw, 148px); }
+#jf .contact .eyebrow { color: var(--paper-muted); letter-spacing: .32em; padding-left: .32em; margin-bottom: clamp(22px, 2.6vw, 34px); }
+#jf .contact .h2 { color: var(--paper); font-size: clamp(34px, 4.8vw, 72px); line-height: 1.04; letter-spacing: -.005em; max-width: 17ch; text-wrap: balance; }
 #jf .contact .email { margin-top: clamp(34px, 4vw, 56px); gap: 16px; }
-#jf .contact .email code { color: #f7f0ea; font-weight: 400; font-size: clamp(17px, 1.9vw, 24px); letter-spacing: .02em; }
-#jf .contact .email .pill { height: 36px; padding: 0 18px; border-radius: 8px; background: rgba(247,240,234,.06); color: var(--paper); border: 1px solid rgba(201,162,75,.45); box-shadow: inset 0 1px 2px rgba(0,0,0,.5); transition: background .4s, color .4s, border-color .4s; }
+#jf .contact .email code { color: var(--gold); font-weight: 400; font-size: clamp(17px, 1.9vw, 24px); letter-spacing: .02em; }
+#jf .contact .email .pill { color: var(--paper); border-color: var(--paper-line); transition: background .4s, color .4s, border-color .4s; }
 #jf .contact .email .pill:hover { color: #241b06; border-color: transparent; background: url(https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/assets/ui/gold_spun.jpg) center / cover; }
-#jf .contact .links { margin-top: clamp(26px, 3vw, 40px); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 0; }
-#jf .contact .links .ulink { color: rgba(247,240,234,.72); font-weight: 600; font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; border-bottom: 0; padding: 4px clamp(14px, 2vw, 28px); position: relative; transition: color .3s; }
-#jf .contact .links .ulink + .ulink::before { content: ''; position: absolute; left: 0; top: 50%; width: 4px; height: 4px; transform: translate(-50%, -50%) rotate(45deg); background: rgba(201,162,75,.6); }
-#jf .contact .links .ulink::after { content: ''; position: absolute; left: clamp(14px, 2vw, 28px); right: clamp(14px, 2vw, 28px); bottom: -2px; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.3,.9,.2,1); }
-#jf .contact .links .ulink:hover { color: #f7f0ea; }
+#jf .contact .links { margin-top: clamp(26px, 3vw, 40px); display: flex; flex-wrap: wrap; justify-content: center; gap: 12px clamp(28px, 4vw, 56px); }
+#jf .contact .links .ulink { color: var(--paper-muted); font-weight: 600; font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; border-bottom: 0; padding: 4px 0; position: relative; transition: color .3s; }
+#jf .contact .links .ulink::after { content: ''; position: absolute; left: 0; right: .18em; bottom: -2px; height: 1px; background: var(--paper); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.3,.9,.2,1); }
+#jf .contact .links .ulink:hover { color: var(--paper); }
 #jf .contact .links .ulink:hover::after { transform: scaleX(1); }
+#jf .closer .foot { margin-top: 0; color: var(--paper-muted); border-top-color: var(--paper-line); }
+#jf .closer .foot svg { color: var(--paper); }
+#jf .closer .foot nav { display: none; }
+@media (max-width: 480px) { #jf .contact .links { gap: 12px 18px; } #jf .contact .links .ulink { letter-spacing: .14em; } #jf .contact .links .ulink::after { right: .14em; } }
 
 /* Visual Response: the poster story */
 #jf .vrg { display: grid; gap: 12px; margin-top: clamp(36px, 5vw, 64px); }

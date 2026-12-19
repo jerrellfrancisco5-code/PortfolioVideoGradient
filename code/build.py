@@ -633,6 +633,41 @@ must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect
 must("  resume: 'https://acrobat.adobe.com/id/urn:aaid:sc:US:555b93dc-ed3d-4360-ae01-0e42fe27424a',",
      "  resume: 'https://cdn.jsdelivr.net/gh/jerrellfrancisco5-code/PortfolioVideoGradient@ea9242b2725b62f6984d38af8df5495b85f055cb/assets/Jerrell_Francisco_Resume.pdf',")
 
+# 20. contact: no longer a card. The white card ends and the page closes on the same ink satin it opens on: one full-width band
+#     holding the contact line and the footer. No frame, no lattice, no ornament, no diamonds. Gold is spent once, on the address
+#     (and the Copy button's hover). The footer's duplicate links are dropped because the same four sit right above it.
+must('<i class="orn" aria-hidden="true"></i>', "")
+must("esc(h || \"Reach out, I'd love to collaborate.\")", "esc(h || \"Got something nobody asked for? Let's make it.\")")
+must("  function contactBlock(h, spaced) {",
+     "  function closer(h, spaced) { return '</div><div class=\"closer' + (spaced ? ' sp' : '') + '\"><div class=\"wrap\">' + contactBlock(h) + footer(); }\n  function contactBlock(h, spaced) {")
+must("contactBlock() + footer()", "closer()", 3)
+must("contactBlock(p.cta || \"Like what you see? Let's talk.\", true) + footer()", "closer(p.cta || \"Like what you see? Let's talk.\", true)")
+_old = re.search(r"/\* contact: the prestige block \*/\n(?:(?:#jf \.contact|  ).*\n)+", out)
+assert _old, 'old contact css not found'
+CLOSER_CSS = """/* contact: the closing band */
+#jf .closer { position: relative; isolation: isolate; overflow: hidden; color: var(--paper); border-radius: 0 0 var(--radius) var(--radius);
+  background: linear-gradient(rgba(21,18,15,.3), rgba(21,18,15,.3)), #15120f url(@@UI@@satin_ink.jpg) center / cover; }
+#jf .closer.sp { margin-top: clamp(56px, 8vw, 112px); }
+#jf .closer .sec { padding-block: 0; }
+#jf .contact { background: none; border-radius: 0; color: var(--paper); padding: clamp(88px, 10.5vw, 176px) 0 clamp(76px, 9vw, 148px); }
+#jf .contact .eyebrow { color: var(--paper-muted); letter-spacing: .32em; padding-left: .32em; margin-bottom: clamp(22px, 2.6vw, 34px); }
+#jf .contact .h2 { color: var(--paper); font-size: clamp(34px, 4.8vw, 72px); line-height: 1.04; letter-spacing: -.005em; max-width: 17ch; text-wrap: balance; }
+#jf .contact .email { margin-top: clamp(34px, 4vw, 56px); gap: 16px; }
+#jf .contact .email code { color: var(--gold); font-weight: 400; font-size: clamp(17px, 1.9vw, 24px); letter-spacing: .02em; }
+#jf .contact .email .pill { color: var(--paper); border-color: var(--paper-line); transition: background .4s, color .4s, border-color .4s; }
+#jf .contact .email .pill:hover { color: #241b06; border-color: transparent; background: url(@@UI@@gold_spun.jpg) center / cover; }
+#jf .contact .links { margin-top: clamp(26px, 3vw, 40px); display: flex; flex-wrap: wrap; justify-content: center; gap: 12px clamp(28px, 4vw, 56px); }
+#jf .contact .links .ulink { color: var(--paper-muted); font-weight: 600; font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; border-bottom: 0; padding: 4px 0; position: relative; transition: color .3s; }
+#jf .contact .links .ulink::after { content: ''; position: absolute; left: 0; right: .18em; bottom: -2px; height: 1px; background: var(--paper); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.3,.9,.2,1); }
+#jf .contact .links .ulink:hover { color: var(--paper); }
+#jf .contact .links .ulink:hover::after { transform: scaleX(1); }
+#jf .closer .foot { margin-top: 0; color: var(--paper-muted); border-top-color: var(--paper-line); }
+#jf .closer .foot svg { color: var(--paper); }
+#jf .closer .foot nav { display: none; }
+@media (max-width: 480px) { #jf .contact .links { gap: 12px 18px; } #jf .contact .links .ulink { letter-spacing: .14em; } #jf .contact .links .ulink::after { right: .14em; } }
+"""
+out = out.replace(_old.group(0), CLOSER_CSS.replace("@@UI@@", BASE + "ui/"))
+
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
 print('wrote', name, len(out), 'chars (+%d)' % (len(out) - len(src)))
