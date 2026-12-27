@@ -1201,6 +1201,8 @@ must("photoNotes: ['Shot on 35mm, walking down the hill with friends.', ",
      "photoNotes: ['UC campus from the air, at dusk.', 'Shot on 35mm, walking down the hill with friends.', ")
 must("return '<div class=\"ph\">' + fig(x, n || 'Life outside the studio: running, baking and Cincinnati', '(max-width: 760px) 50vw, 300px') + (n ? ",
      "return '<div class=\"ph\">' + (x[3] === 'loop' ? '<div class=\"fig vid\" style=\"cursor:auto;aspect-ratio:' + x[1] + ' / ' + x[2] + '\"><video autoplay muted loop playsinline preload=\"metadata\" poster=\"' + x[4] + '\" src=\"' + x[0] + '\" width=\"' + x[1] + '\" height=\"' + x[2] + '\" style=\"width:100%;height:100%;object-fit:cover;display:block\" aria-label=\"' + esc(n || 'Cincinnati from the air') + ', silent loop\"></video></div>' : fig(x, n || 'Life outside the studio: running, baking and Cincinnati', '(max-width: 760px) 50vw, 300px')) + (n ? ")
+# 48. Philosophy Cans hero: lids re-rendered packed tight (no gaps) with new studio lighting.
+must('cans/hero_lids.jpg", 2400, 1350]', 'cans/hero_lids_tight.jpg", 2400, 1350]', out.count('cans/hero_lids.jpg", 2400, 1350]'))
 
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
