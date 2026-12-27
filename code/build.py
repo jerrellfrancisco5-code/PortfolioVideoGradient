@@ -971,6 +971,17 @@ must('<li><a href="/legendary/">Legendary</a>: product compositing and scene des
 must("<a class=\"ulink\" href=\"' + D.resume + '\" target=\"_blank\" rel=\"noopener\">Resume</a></nav></footer>';",
      "<a class=\"ulink\" href=\"' + D.resume + '\" target=\"_blank\" rel=\"noopener\">Resume</a><a class=\"ulink\" href=\"" + _AI + "\" target=\"_blank\" rel=\"noopener\">For AI</a></nav></footer>';")
 
+# 32. cuts from his marked-up screenshots.
+#     Philosophy Cans, "Out in the world": the row of four poster ads is out; the column, four-pack and billboard move up.
+_B = 'https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/assets/cans/'
+for _n, _c in (('hermetic', 1), ('absurdist', 4), ('stoic', 7), ('nihilist', 10)):
+    must('              ["img", "' + _B + 'poster_' + _n + '.jpg", 1200, 1800, ' + str(_c) + ', 1, 3, 5, "", ""],\n', '')
+must('              ["img", "' + _B + 'column.jpg", 1400, 1867, 1, 6, 6, 8, "", ""],', '              ["img", "' + _B + 'column.jpg", 1400, 1867, 1, 1, 6, 8, "", ""],')
+must('              ["img", "' + _B + 'fourpack.jpg", 1400, 1750, 7, 6, 6, 8, "", ""],', '              ["img", "' + _B + 'fourpack.jpg", 1400, 1750, 7, 1, 6, 8, "", ""],')
+must('              ["img", "' + _B + 'billboard.jpg", 1920, 1080, 1, 14, 12, 7, "", ""]\n            ]', '              ["img", "' + _B + 'billboard.jpg", 1920, 1080, 1, 9, 12, 7, "", ""]\n            ]')
+must('          mosaic: {\n            rows: 20,\n            tiles: [\n              ["img", "' + _B + 'column.jpg"', '          mosaic: {\n            rows: 15,\n            tiles: [\n              ["img", "' + _B + 'column.jpg"')
+must('          sub: "Posters, out-of-home and a four-pack",', '          sub: "Out-of-home and a four-pack",')
+
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
 print('wrote', name, len(out), 'chars (+%d)' % (len(out) - len(src)))
