@@ -1057,6 +1057,15 @@ must("""return '<div class="vrr n' + row.length + '">' + row.map(function (i, c)
 must("""<figure class="fig vp rv" style="transition-delay:' + (c * 90) + 'ms" data-sp="' + sp[(n + c) % 4] + '" data-lb="' + VR_BASE + f + '_full.jpg"><img src="' + VR_BASE + f + '.jpg" alt=""",
      """<figure class="fig vp rv" style="transition-delay:' + (c * 90) + 'ms' + (cut ? ';background:none' : '') + '" data-sp="' + sp[(n + c) % 4] + '" data-lb="' + VR_BASE + f + '_full' + x + '"><img src="' + VR_BASE + f + x + '" alt=""")
 
+# 37. Into The Woods feather flags: cut out of their white boxes and set on an off-grey tile so the dark flags
+#     read against the black page (and in the lightbox).
+_IW = 'https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/assets/itw/'
+must("trio: [['image-d0d3cb6c-cf8c-4fea-9634-647f9e296b99.png', 268, 885], ['image-dc68d7c3-678f-4b83-b12c-edec2ff22353.png', 277, 885], ['image-b243d600-cc7c-494d-833d-f0200781db52.png', 264, 885]]",
+     "trio: [['" + _IW + "flag_kids.png', 512, 1692], ['" + _IW + "flag_beverages.png', 544, 1742], ['" + _IW + "flag_drink.png', 508, 1706]]")
+must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect-ratio: 16 / 10; }\n"
+     "#jf .card .fig:has(img[src*=\"/itw/flag_\"]) { background: #8f8c86; }\n"
+     "#jf .lb img[src*=\"/itw/flag_\"] { background: #8f8c86; }\n")
+
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
 print('wrote', name, len(out), 'chars (+%d)' % (len(out) - len(src)))

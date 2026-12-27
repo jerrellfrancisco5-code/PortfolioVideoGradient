@@ -446,7 +446,7 @@ window.JF_DATA = {
           media: [['image-63fc6614-b5ce-429a-a308-b918fd0239e5.png', 976, 648], ['image-e36dda14-e281-41f4-ba5b-a053d4a8d6ec.jpg', 976, 288]],
           pair: [['image-05525663-02e5-41f4-9f88-d4d680973633.jpg', 487, 747], ['image-b5512b4f-45f3-4ac0-9086-ceaacbde955a.jpg', 483, 747]],
           media2: [['image-d6d1e6d2-1c62-4187-9b26-1a0a2a06270b.png', 976, 83], ['image-83ef4276-b9d6-4c14-bf88-6acfd00183e7.png', 976, 81]],
-          trio: [['image-d0d3cb6c-cf8c-4fea-9634-647f9e296b99.png', 268, 885], ['image-dc68d7c3-678f-4b83-b12c-edec2ff22353.png', 277, 885], ['image-b243d600-cc7c-494d-833d-f0200781db52.png', 264, 885]] },
+          trio: [['https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/assets/itw/flag_kids.png', 512, 1692], ['https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/assets/itw/flag_beverages.png', 544, 1742], ['https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/assets/itw/flag_drink.png', 508, 1706]] },
         { title: 'Social media campaign', sub: 'A templated vendor card system',
           body: ["Every local food vendor needed a moment before the event. The solution was a templated card system built once and executed consistently: vendor name at large, a food photo filling the frame, the festival logo and details locked at the top, and a color block from the festival palette to tell each card apart at a glance.", "Swap the name, drop in the photo, dial the color, done. Across the full roster the cards read as one campaign, not a collection of one-offs."],
           grid: 4,
@@ -1423,6 +1423,8 @@ function fitPairs(scope) {
 
 /* project cards: 16:10 suits the wide covers; each cover carries its own focal point (focus: in the data) */
 #jf .tile .cover { aspect-ratio: 16 / 10; }
+#jf .card .fig:has(img[src*="/itw/flag_"]) { background: #8f8c86; }
+#jf .lb img[src*="/itw/flag_"] { background: #8f8c86; }
 #jf .hdr { background: #000; box-shadow: none; border: 0; --ink: #f4efe6; --gold-ink: #c9a24b; --gold-mark: #c9a24b; --white: #000; --paper: #000; --line: rgba(244,239,230,.16); }
 #jf .hdr nav, #jf .hdr.open nav { background-color: #000; }
 #jf .hdr .util .pill { height: auto; padding: 6px 2px; border: 0; border-radius: 0; background: linear-gradient(100deg, #c9a24b 0%, #c9a24b 42%, #fff1c2 50%, #c9a24b 58%, #c9a24b 100%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; font-weight: 700; letter-spacing: .14em; transition: background-position .9s cubic-bezier(.22,.61,.36,1), transform .25s ease-out, filter .25s ease-out; }
