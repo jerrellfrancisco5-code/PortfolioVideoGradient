@@ -867,39 +867,100 @@ _i = out.rindex("</style>"); out = out[:_i] + FLAG_CSS.replace("@@UI@@", BASE + 
 _t = re.search(r"  var THREAD = \{[^}]*\};", out); assert _t
 out = out.replace(_t.group(0), '  var THREAD = {"cans": "#651216", "snow": "#301f13", "vr": "#113a29", "legendary": "#651216", "levain": "#301f13", "itw": "#113a29", "tori": "#651216", "gilmore": "#113a29", "lotr": "#301f13", "abbott": "#651216", "got": "#113a29", "hotd": "#301f13"};')
 
-# 29. a new project, "3D & Motion": his Blender work as its own page, separate from Visual Response and the key art.
+# 29. "3D & Motion": a reel page, not a case study. Black page, a final reel and a process reel side by side,
+#     then one wall of stills that open in the lightbox. Takes the Readymag page slot /7/ and sits second on the board.
+#     Every still is a frame of the finished piece: no clay or low-poly renders. Process lives only in the process reel.
 #     The Seed of Life coins are held back until they are re-rendered (some coins pass through the floor).
-#     It takes the Readymag page slot /7/ (the old Game of Thrones page, which is no longer linked) and sits second on the board.
-_D3 = {"record_clay": [1080, 1080], "record_color": [1080, 1080], "record_frames": [2400, 711], "pw_ring": [1080, 1920], "pw_sun": [1080, 1920], "pw_feather": [1080, 1920],
-       "coins_a": [1080, 1080], "coins_b": [1080, 1080], "wheel_clay": [1080, 1350], "wheel_final": [1080, 1350], "rib_coin": [1080, 1080], "rib_macro": [1080, 1080]}
+_D3 = {"zoe_fish": [1080, 1920], "zoe_snake": [1080, 1920], "record_frames": [2400, 711], "pw_ring": [1080, 1920], "pw_sun": [1080, 1920], "pw_feather": [1080, 1920],
+       "wheel_final": [1080, 1350], "rib_coin": [1080, 1080], "rib_macro": [1080, 1080],
+       "st_zoe_a": [1080, 1920], "st_zoe_c": [1080, 1920], "st_wheel_b": [1080, 1920], "st_wheel_c": [1080, 1920]}
 def T3(n): return [BASE + '3d/' + n + '.jpg'] + _D3[n]
+def W3(n, cap): return {'m': T3(n), 'cap': cap}
 THREED = {
-    'focus': '50% 55%', 'uri': '7', 'name': '3D & Motion', 'eyebrow': 'Independent · 2026',
-    'title': '3D modeling and motion', 'category': '3D modeling, look development & animation',
+    'focus': '50% 42%', 'uri': '7', 'name': '3D & Motion', 'eyebrow': 'Independent · 2026',
+    'title': '3D & Motion', 'category': 'Modeling · Look development · Lighting · Animation',
     'cardTitle': '3D Modeling & Animation', 'cardEyebrow': 'Independent · 2026',
-    'cover': T3('record_color'), 'accent': '#c9a24b', 'noHero': True,
-    'facts': {'Role': 'Creator', 'Tools': 'Blender', 'Year': '2026'},
-    'tags': ['3D Modeling', 'Look Development', 'Lighting', 'Animation'],
-    'summary': ["Objects built from scratch in Blender: modeled, textured, lit and animated. Each one is shown here as stills from its film, and where it helps, next to the bare clay model."],
-    'sections': [
-        {'title': 'Zoetrope record', 'sub': 'Modeling & look development',
-         'body': ["A record built as a zoetrope: sculpted figures rise through a ring of holes around the label, so the disc animates as it turns.",
-                  "Shown as the clay model beside the finished render, then as frames from the turntable film."],
-         'pair': [T3('record_clay'), T3('record_color')], 'media2': [T3('record_frames')]},
-        {'title': 'Pretty Wings', 'sub': 'Title frames',
-         'body': ["Three frames from a film built around hanging gold: a ring, a hammered sphere and a feather on twisted cord."],
-         'trio': [T3('pw_ring'), T3('pw_sun'), T3('pw_feather')]},
-        {'title': 'Wheel', 'sub': 'Clay to chrome',
-         'body': ["A wheel drawn from Seed of Life geometry, shown as the clay model and the finished chrome."],
-         'pair': [T3('wheel_clay'), T3('wheel_final')]},
-        {'title': 'Run It Back', 'sub': 'Sculpted coin',
-         'body': ["A struck gold coin with a portrait in relief, shown whole and in macro."],
-         'pair': [T3('rib_coin'), T3('rib_macro')]},
+    'cover': T3('zoe_fish'), 'heroImg': [BASE + '3d/record_wide.jpg', 1920, 1080], 'accent': '#c9a24b', 'noHero': True,
+    'reels': [
+        {'label': 'Final', 'src': BASE + '3d/reel_final.mp4', 'poster': BASE + '3d/reel_final_poster.jpg'},
+        {'label': 'Process', 'src': BASE + '3d/reel_process.mp4', 'poster': BASE + '3d/reel_process_poster.jpg'},
+    ],
+    'wall': [
+        [W3('zoe_fish', 'Zoetrope record · fisheye'), W3('pw_ring', 'Pretty Wings · ring'), W3('wheel_final', 'Wheel · chrome'), W3('rib_coin', 'Run It Back · coin'), W3('st_zoe_a', 'Zoetrope record · sun')],
+        [W3('pw_sun', 'Pretty Wings · sun'), W3('st_wheel_b', 'Wheel · profile'), W3('rib_macro', 'Run It Back · macro'), W3('zoe_snake', 'Zoetrope record · snake'), W3('st_zoe_c', 'Zoetrope record · turntable')],
+        [W3('st_wheel_c', 'Wheel · rim'), W3('pw_feather', 'Pretty Wings · feather'), W3('record_frames', 'Zoetrope record · film frames')],
     ],
     'cta': "Need something built in 3D? Let's talk.",
 }
 must("\n    snow: {\n", "\n    threed: " + js(THREED, 2).replace('"noHero": true', 'noHero: true') + ",\n    snow: {\n")
 must("  order: ['cans', 'snow', 'vr', 'levain', 'itw', 'tori'],", "  order: ['cans', 'threed', 'snow', 'vr', 'levain', 'itw', 'tori'],")
+must("  function project(k) {\n    var p = P[k], idx = ORDER.indexOf(k), nk = ORDER[(idx + 1) % ORDER.length], np = P[nk];\n",
+     "  function reelPage(k) {\n"
+     "    var p = P[k], idx = ORDER.indexOf(k), nk = ORDER[(idx + 1) % ORDER.length], np = P[nk];\n"
+     "    var out = '<div class=\"page\"><main class=\"card r3\"><div class=\"wrap\">';\n"
+     "    out += '<section class=\"cs-head\"><div class=\"metarow\"><a class=\"eyebrow\" href=\"/work\">Work</a><span class=\"eyebrow\" style=\"color:var(--muted)\">/</span><span class=\"eyebrow\">' + esc(p.eyebrow) + '</span><span class=\"rule\"></span><span class=\"idx\">' + (idx + 1 < 10 ? '0' : '') + (idx + 1) + ' / ' + ORDER.length + '</span></div>' +\n"
+     "      '<h1 class=\"display\">' + esc(p.title) + '</h1><p class=\"category\">' + esc(p.category) + '</p></section>';\n"
+     "    out += '<section class=\"r3-reels\">' + p.reels.map(function (r) { return '<div><div class=\"eyebrow\">' + esc(r.label) + '</div><video controls muted loop playsinline preload=\"metadata\" poster=\"' + r.poster + '\" src=\"' + r.src + '\" aria-label=\"' + esc(r.label) + ' reel, no sound\"></video></div>'; }).join('') + '</section>';\n"
+     "    out += '<section class=\"r3-wall\">' + p.wall.map(function (row) { return '<div class=\"wrow\">' + row.map(function (x) { return '<figure class=\"fig\" data-lb=\"' + esc(x.m[0]) + '\" style=\"flex:' + (x.m[1] / x.m[2]).toFixed(4) + ' 1 0;aspect-ratio:' + x.m[1] + ' / ' + x.m[2] + '\">' + img(x.m, '3D & Motion — ' + x.cap, '(max-width: 760px) 50vw, 420px') + '<figcaption>' + esc(x.cap) + '</figcaption></figure>'; }).join('') + '</div>'; }).join('') + '</section>';\n"
+     "    out += '<a class=\"next\" href=\"' + href(nk) + '\">' + img(np.heroImg || np.cover, '', '(max-width: 760px) 100vw, 1240px', '', false, np.heroImg ? null : np.focus) + '<div><div class=\"eyebrow\">Next project</div><h2>' + esc(np.name) + '</h2></div><span class=\"round\" aria-hidden=\"true\">' + ARROW + '</span></a>';\n"
+     "    out += closer(p.cta, true) + '</div></main></div>';\n"
+     "    return out;\n"
+     "  }\n"
+     "  function project(k) {\n    if (P[k].wall) return reelPage(k);\n    var p = P[k], idx = ORDER.indexOf(k), nk = ORDER[(idx + 1) % ORDER.length], np = P[nk];\n")
+must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect-ratio: 16 / 10; }\n"
+     "#jf .card.r3 { background: #000; color: #f4efe6; --ink: #f4efe6; --muted: rgba(244,239,230,.62); --line: rgba(244,239,230,.16); --gold-ink: #c9a24b; }\n"
+     "#jf .r3 .cs-head { padding-bottom: clamp(24px,3vw,40px); }\n"
+     "#jf .r3-reels { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px,2vw,28px); max-width: 860px; margin: 0 auto; }\n"
+     "#jf .r3-reels .eyebrow { margin-bottom: 10px; }\n"
+     "#jf .r3-reels video { display: block; width: 100%; aspect-ratio: 9 / 16; background: #000; object-fit: cover; }\n"
+     "#jf .r3-wall { margin-top: clamp(40px,6vw,88px); margin-bottom: clamp(40px,6vw,88px); }\n"
+     "#jf .r3-wall .wrow { display: flex; align-items: flex-start; }\n"
+     "#jf .r3-wall .fig { border-radius: 0; background: #000; margin: 0; min-width: 0; }\n"
+     "#jf .r3-wall .fig img { display: block; width: 100%; height: 100%; object-fit: cover; }\n"
+     "#jf .r3-wall figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 12px 10px; font: 600 11px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.72)); opacity: 0; transition: opacity .2s ease; pointer-events: none; }\n"
+     "#jf .r3-wall .fig:hover figcaption, #jf .r3-wall .fig:focus-visible figcaption { opacity: 1; }\n"
+     "@media (max-width: 760px) { #jf .r3-wall { columns: 2; column-gap: 0; } #jf .r3-wall .wrow { display: contents; } #jf .r3-wall .fig { break-inside: avoid; } #jf .r3-wall .fig img { height: auto; } }\n"
+     "@media (hover: none) { #jf .r3-wall figcaption { opacity: 1; font-size: 9px; padding: 18px 8px 6px; } }\n")
+
+# 30. home board as a feed: a tight grid of covers on black. No text until you point at a tile; then the name, the
+#     discipline and a "View" cursor. The other tiles dim. The last cell is a "start a project" tile.
+must("      '<section class=\"sec\" id=\"work\"><div class=\"board\">' + ORDER.map(function (k) { return tile(k, '(max-width: 760px) 100vw, 1240px'); }).join('') + '</div></section>' +",
+     "      '<section class=\"sec feed\" id=\"work\"><div class=\"board\">' + ORDER.map(function (k) { return tile(k, '(max-width: 760px) 50vw, 820px'); }).join('') + '<a class=\"tile start\" href=\"/contactme\"><span class=\"eyebrow\">Open for projects</span><b>Start a project</b><i aria-hidden=\"true\">' + ARROW + '</i></a></div></section>' +")
+must("  // lightbox\n", "  // feed cursor\n"
+     "  (function () {\n"
+     "    var feed = root.querySelector('.feed'); if (!feed || !window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;\n"
+     "    var c = document.createElement('div'); c.className = 'feed-cur'; c.textContent = 'View'; c.setAttribute('aria-hidden', 'true'); root.appendChild(c);\n"
+     "    feed.addEventListener('mousemove', function (e) { var t = e.target.closest && e.target.closest('a.tile'); c.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; c.classList.toggle('on', !!t); c.textContent = t && t.classList.contains('start') ? 'Hello' : 'View'; });\n"
+     "    feed.addEventListener('mouseleave', function () { c.classList.remove('on'); });\n"
+     "  })();\n"
+     "  // lightbox\n")
+must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect-ratio: 16 / 10; }\n"
+     "#jf .card:has(.feed) { background: #000; color: #f4efe6; --ink: #f4efe6; --muted: rgba(244,239,230,.62); --line: rgba(244,239,230,.16); }\n"
+     "#jf #work.feed .board.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 0; background: none; box-shadow: none; border-radius: 0; }\n"
+     "#jf #work.feed .board.board a.tile { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #0b0b0b; border-radius: 0; box-shadow: none !important; transform: none !important; opacity: 1; transition: opacity .35s ease; cursor: none; }\n"
+     "#jf #work.feed .board.board a.tile::before { display: none; }\n"
+     "#jf #work.feed .board.board a.tile:nth-child(1), #jf #work.feed .board.board a.tile:nth-child(5) { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }\n"
+     "#jf #work.feed .board.board a.tile:nth-child(5) { grid-column: 2 / span 2; }\n"
+     "#jf #work.feed .board.board a.tile:nth-child(7) { grid-column: span 2; aspect-ratio: auto; }\n"
+     "#jf #work.feed .tile .cover { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; background: #0b0b0b; }\n"
+     "#jf #work.feed .tile .cover::after { display: none; }\n"
+     "#jf #work.feed .tile .cover img, #jf #work.feed .tile .cover video { width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.2,.7,.2,1); }\n"
+     "#jf #work.feed .tile:hover .cover img, #jf #work.feed .tile:hover .cover video { transform: scale(1.04); }\n"
+     "#jf #work.feed .tile .meta { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; display: block; padding: 64px 18px 16px; background: linear-gradient(transparent, rgba(0,0,0,.78)); opacity: 0; transform: translateY(6px); transition: opacity .3s ease, transform .3s ease; pointer-events: none; }\n"
+     "#jf #work.feed .tile:hover .meta, #jf #work.feed .tile:focus-visible .meta { opacity: 1; transform: none; }\n"
+     "#jf #work.feed .tile .meta h3 { color: #fff; font-size: clamp(18px, 1.5vw, 24px); }\n"
+     "#jf #work.feed .tile .meta p { color: rgba(255,255,255,.72); font-size: 13px; margin-top: 4px; }\n"
+     "#jf #work.feed .tile .meta .cta { display: none; }\n"
+     "#jf #work.feed .board:hover a.tile:not(:hover) { opacity: .42; }\n"
+     "#jf #work.feed .board.board a.tile.start { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 18px; background: #0b0b0b; box-shadow: inset 0 0 0 1px rgba(244,239,230,.16) !important; color: #f4efe6; }\n"
+     "#jf #work.feed .tile.start b { font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 2.2vw, 34px); line-height: 1.05; }\n"
+     "#jf #work.feed .tile.start i { position: absolute; top: 18px; right: 18px; width: 16px; height: 16px; color: #c9a24b; }\n"
+     "#jf #work.feed .tile.start i svg { width: 100%; height: 100%; }\n"
+     "#jf #work.feed .tile.start .eyebrow { color: #c9a24b; }\n"
+     "#jf .feed-cur { position: fixed; left: 0; top: 0; z-index: 50; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; display: grid; place-items: center; background: #f4efe6; color: #15120f; font: 700 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; pointer-events: none; opacity: 0; scale: .4; transition: opacity .2s ease, scale .25s ease; }\n"
+     "#jf .feed-cur.on { opacity: 1; scale: 1; }\n"
+     "@media (hover: none) { #jf #work.feed .board.board a.tile { cursor: pointer; } #jf #work.feed .tile .meta { opacity: 1; transform: none; padding: 40px 10px 10px; } #jf #work.feed .tile .meta h3 { font-size: 14px; } #jf #work.feed .tile .meta p { display: none; } }\n"
+     "@media (max-width: 760px) { #jf #work.feed .board.board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; } #jf #work.feed .board.board a.tile:nth-child(n) { grid-column: auto; grid-row: auto; aspect-ratio: 4 / 5; } #jf #work.feed .board.board a.tile:nth-child(1) { grid-column: span 2; aspect-ratio: 1 / 1; } }\n")
 
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
