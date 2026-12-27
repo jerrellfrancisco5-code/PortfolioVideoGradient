@@ -1101,6 +1101,10 @@ must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect
 # 38. About page: the "Selected work / Start with these." block of project cards is out.
 must("""      '<section class="sec"><div class="head-row"><div><div class="eyebrow">Selected work</div><h2 class="h2">Start with these.</h2></div><a class="pill ghost" href="/work">All work <span class="arr">→</span></a></div><div class="board">' + ['snow', 'itw', 'levain', 'legendary'].map(function (k) { return tile(k, '(max-width: 760px) 100vw, 1240px'); }).join('') + '</div></section>' +\n""", "")
 
+# 39. flag video: a soft black vignette over the hero, so the edges fall off to black and the headline sits in the clear centre.
+must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect-ratio: 16 / 10; }\n"
+     "#jf .hero .scrim { background: radial-gradient(ellipse 62% 44% at 50% 36%, rgba(0,0,0,0) 0%, rgba(0,0,0,.12) 38%, rgba(0,0,0,.5) 68%, rgba(0,0,0,.86) 100%), linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 52%, rgba(0,0,0,.7) 70%, #000 100%); }\n")
+
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
 print('wrote', name, len(out), 'chars (+%d)' % (len(out) - len(src)))
