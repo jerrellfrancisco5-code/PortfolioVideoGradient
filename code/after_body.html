@@ -855,21 +855,22 @@ window.JF_DATA = {
   },
 
   about: {
-    title: "I'm Jerrell Dante' Francisco, but everyone just calls me Francisco.",
-    lead: "I'm a graphic designer based in Cincinnati, OH, working across entertainment, media and live events: brand identity, campaign creative and UI/UX.",
+    title: "I’m Jerrell Danté Francisco. Everyone just calls me Francisco.",
+    lead: "I’m a visual designer in Cincinnati, Ohio. I make the pictures: key art, posters, 3D renders and motion, mostly for music and entertainment.",
     body: [
-      "I finished my first marathon in 2024, then back-to-back half marathons. I'm always running, always training, always trusting that if you put in the reps something good comes out the other side. That's basically how I approach design too.",
-      "When I'm not running I'm baking sourdough, cooking, playing video games, or sitting in Photoshop experimenting with something nobody asked me to make. Making things nobody asked for is kind of my specialty, which is how a bread festival concept ended up in my portfolio next to Warner Bros.",
-      "I've been learning Blender and going deeper into After Effects. Not because I have to, because I can't help it.",
-      "I grew up loving Cincinnati and I still do: Skyline Chili, Taglio's, the Flying Pig, the whole thing. I've worked here at Curiosity, Snow Commerce and the University of Cincinnati, and I keep finding reasons to stay.",
-      "The thread through all of it is the same one that gets me out the door at 5am for a long run: put your whole self in and trust the process."
+      "I like making the image. The poster, the cover, the render, the ten seconds of motion that gets somebody to stop scrolling. Whether that means cutting paths in Illustrator, compositing in Photoshop, animating in After Effects or building the whole thing in Blender, it’s the same job to me: make it look like it was always supposed to exist.",
+      "Most of my professional work has been in entertainment. At Snow Commerce I made the storefront visuals and hero video edits for shows people actually watch, for Warner Bros., NBCUniversal and Legendary. Music is where a lot of my own work lives: posters that answer a song, a record that animates when it spins, a wheel built from Seed of Life geometry.",
+      "A lot of this portfolio is stuff nobody asked for. A sparkling drink with four philosophies. A bread festival that doesn’t exist, which people keep mistaking for a real client. I make those because that’s how I find out what I’m actually good at, and because I can’t really help it.",
+      "Outside of work, I run. First marathon in 2024, then back-to-back halves, usually with the same crew. I’ve been baking sourdough since 2020. Both taught me the same thing design did: follow the steps, don’t rush it, and trust that the reps add up.",
+      "I grew up loving Cincinnati and I still do: Skyline, Taglio’s, the Flying Pig, all of it. I work from here with teams anywhere."
     ],
     skills: [
-      ['Brand identity', 'Wordmarks, color systems and the rules that let one idea live at every scale.'],
-      ['Campaign creative', 'Key art, posters, OOH, social and event collateral built as one system.'],
-      ['UI/UX & e-commerce', 'Wireframes and storefront layouts that make licensed IP feel native and sell.'],
-      ['Compositing & motion', 'Photoshop compositing, After Effects sizzle reels, and Blender in progress.']
+      ['Key art & posters', 'Composited key art, posters and cover art in Photoshop and Illustrator.'],
+      ['3D & look development', 'Modeling, materials, lighting and rendering in Blender.'],
+      ['Motion', 'Hero video edits, title cuts and loops in After Effects and Blender.'],
+      ['Brand visuals', 'Identity, packaging and the campaign images that launch it.']
     ],
+    photoNotes: ['Shot on 35mm, walking down the hill with friends.', 'Holding a print over my own face.', 'Flying Pig half marathon with the Pace Cadets. Round two.', 'Hand-turkey night.', 'Sourdough. A habit since 2020.', 'Camping trip. Paper-plate masks required.', 'Good wall, better company.'],
     places: ['Curiosity', 'Snow Commerce', 'University of Cincinnati'],
     clients: 'Warner Bros., HBO, Paramount+, FOX, ABC, Legendary, Into The Woods Fest',
     photos: [['https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/assets/about/film_walk.jpg', 1565, 1037], ['image-292adf2e-14c1-4493-a0db-c740095bbefb.jpg', 137, 183], ['https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/assets/about/race_medals.jpg', 953, 1271], ['https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/assets/about/craft_night.jpg', 1600, 900], ['image-89aa6316-11ed-4723-b1c1-0ee300d65e00.jpg', 106, 122], ['https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/assets/about/camp_masks.jpg', 930, 746], ['image-7e87e329-eac0-479d-86ad-c2ef9142ac6f.jpg', 86, 86]],
@@ -973,7 +974,7 @@ window.JF_DATA = {
       '<div class="util"><a class="pill" href="' + D.resume + '" target="_blank" rel="noopener">Resume</a></div></header>';
   }
   function footer() {
-    return '<footer class="foot"><a href="/" aria-label="Francisco, home">' + wm('Francisco') + '</a><span>© ' + new Date().getFullYear() + ' Jerrell Dante\' Francisco · Cincinnati, OH</span>' +
+    return '<footer class="foot"><a href="/" aria-label="Francisco, home">' + wm('Francisco') + '</a><span>© ' + new Date().getFullYear() + ' Jerrell Danté Francisco · Cincinnati, OH</span>' +
       '<nav aria-label="Elsewhere"><a class="ulink" href="mailto:' + D.email + '">Email</a><a class="ulink" href="' + D.linkedin + '" target="_blank" rel="noopener">LinkedIn</a><a class="ulink" href="' + D.behance + '" target="_blank" rel="noopener">Behance</a><a class="ulink" href="' + D.resume + '" target="_blank" rel="noopener">Resume</a><a class="ulink" href="https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/llms.txt" target="_blank" rel="noopener">For AI</a></nav></footer>';
   }
   function closer(h, spaced) { return '</div><div class="closer' + (spaced ? ' sp' : '') + '"><div class="wrap">' + contactBlock(h) + footer(); }
@@ -1019,7 +1020,7 @@ window.JF_DATA = {
       '<section class="statement logos on-dark rv" aria-label="Clients">' +
       '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="jf-gold" color-interpolation-filters="sRGB"><feFlood flood-color="#8a6a2c"/><feComposite in2="SourceAlpha" operator="in"/></filter></svg><div class="marquee" aria-label="Clients"><div class="track"><div class="set">' + strip + '</div>' + [1, 2, 3].map(function () { return '<div class="set" aria-hidden="true">' + strip.replace(/ role="img" aria-label="[^"]*"/g, '') + '</div>'; }).join('') + '</div></div></section>' +
       '<section class="sec feed" id="work"><div class="board">' + ORDER.map(function (k) { return tile(k, '(max-width: 760px) 50vw, 820px'); }).join('') + '<a class="tile start" href="/contactme"><span class="eyebrow">Open for projects</span><b>Start a project</b><i aria-hidden="true">' + ARROW + '</i></a></div></section>' +
-      '<section class="sec about" id="about"><div class="rv"><div class="eyebrow">About</div><h2 class="h2">I\'m Jerrell Dante\' Francisco.</h2><p class="lead">' + esc(h.bio) + '</p>' +
+      '<section class="sec about" id="about"><div class="rv"><div class="eyebrow">About</div><h2 class="h2">I’m Jerrell Danté Francisco.</h2><p class="lead">' + esc(h.bio) + '</p>' +
       '<div class="who"><img src="https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/assets/ui/portrait_av.jpg" alt="Portrait of Jerrell Francisco" width="64" height="64" loading="lazy"><a class="pill ghost" href="/aboutme">More about me <span class="arr">→</span></a></div></div>' +
       '<div class="stats rv">' + h.stats.map(function (s) { return '<div class="stat"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>'; }).join('') + '</div></section>' +
       closer() + '</div></main>';
@@ -1140,9 +1141,9 @@ window.JF_DATA = {
       '<p class="category">' + esc(a.lead) + '</p><div style="display:flex;gap:10px;margin-top:28px;flex-wrap:wrap"><a class="pill" href="' + D.resume + '" target="_blank" rel="noopener">Resume</a><a class="pill ghost" href="/contactme">Get in touch <span class="arr">→</span></a></div></div>' +
       '<div class="portrait rv">' + img(D.portrait, 'Portrait of Jerrell Francisco', '(max-width: 1000px) 420px, 480px', '', true) + '</div></section>' +
       '<section class="ab-cols"><div class="rv"><div class="eyebrow">What I do</div><div class="skills">' + a.skills.map(function (s) { return '<div><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>'; }).join('') + '</div>' +
-      '<dl class="facts" style="margin-top:36px"><div><dt>Worked at</dt><dd>' + esc(a.places.join(' · ')) + '</dd></div><div><dt>Brands</dt><dd>' + esc(a.clients) + '</dd></div><div><dt>Based in</dt><dd>Cincinnati, Ohio · open to remote and on-site</dd></div></dl></div>' +
+      '<dl class="facts" style="margin-top:36px"><div><dt>Worked at</dt><dd>' + esc(a.places.join(' · ')) + '</dd></div><div><dt>Brands</dt><dd>' + esc(a.clients) + '</dd></div><div><dt>Based in</dt><dd>Cincinnati, Ohio · working remotely</dd></div></dl></div>' +
       '<div class="body rv" style="font-size:clamp(17px,1.35vw,19px)">' + a.body.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div></section>' +
-      '<section class="mosaic">' + a.photos.map(function (x) { return fig(x, 'Life outside the studio: running, baking and Cincinnati', '(max-width: 760px) 50vw, 300px'); }).join('') + '</section>' +
+      '<section class="mosaic">' + a.photos.map(function (x, i) { var n = (a.photoNotes || [])[i]; return '<div class="ph">' + fig(x, n || 'Life outside the studio: running, baking and Cincinnati', '(max-width: 760px) 50vw, 300px') + (n ? '<p>' + esc(n) + '</p>' : '') + '</div>'; }).join('') + '</section>' +
       closer() + '</div></main></div>';
   }
 
@@ -1504,6 +1505,9 @@ function fitPairs(scope) {
 
 /* project cards: 16:10 suits the wide covers; each cover carries its own focal point (focus: in the data) */
 #jf .tile .cover { aspect-ratio: 16 / 10; }
+#jf .mosaic .ph { break-inside: avoid; margin-bottom: 20px; }
+#jf .mosaic .ph .fig { margin-bottom: 0; }
+#jf .mosaic .ph p { margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
 #jf .hdr .mark svg { overflow: visible; shape-rendering: geometricPrecision; }
 #jf .ka .cs-head { padding-bottom: clamp(24px,3vw,40px); }
 #jf .ka-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-bottom: clamp(40px,6vw,88px); }

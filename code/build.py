@@ -1151,6 +1151,38 @@ _AB = 'https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGr
 must("photos: [['image-89aa6316-11ed-4723-b1c1-0ee300d65e00.jpg', 106, 122], ['image-8d853903-0b14-4595-870f-474e6f909482.png', 132, 235], ['image-22ffd258-9b16-4340-806d-c45b03c7c7a9.png', 112, 136], ['image-cf8fe898-9435-4515-84f3-0002a2371bad.jpg', 99, 67], ['image-292adf2e-14c1-4493-a0db-c740095bbefb.jpg', 137, 183], ['image-5f60718e-8655-477f-9cfa-4c1dff557ef7.jpg', 131, 146], ['image-7e87e329-eac0-479d-86ad-c2ef9142ac6f.jpg', 86, 86]],",
      "photos: [['" + _AB + "film_walk.jpg', 1565, 1037], ['image-292adf2e-14c1-4493-a0db-c740095bbefb.jpg', 137, 183], ['" + _AB + "race_medals.jpg', 953, 1271], ['" + _AB + "craft_night.jpg', 1600, 900], ['image-89aa6316-11ed-4723-b1c1-0ee300d65e00.jpg', 106, 122], ['" + _AB + "camp_masks.jpg', 930, 746], ['image-7e87e329-eac0-479d-86ad-c2ef9142ac6f.jpg', 86, 86]],")
 
+# 43. About page rewritten for the visual-designer positioning, in his voice: what he makes, the tools, music and
+#     entertainment, the self-directed work, running and bread, Cincinnati. "What I do" now lists the four things on the
+#     site (no UI/UX). Each photo carries a one-line note. Typography: Danté with its accent, real apostrophes.
+_a = out.index("  about: {\n"); _b = out.index("    places: [", _a)
+out = out[:_a] + '''  about: {
+    title: "I\u2019m Jerrell Dant\u00e9 Francisco. Everyone just calls me Francisco.",
+    lead: "I\u2019m a visual designer in Cincinnati, Ohio. I make the pictures: key art, posters, 3D renders and motion, mostly for music and entertainment.",
+    body: [
+      "I like making the image. The poster, the cover, the render, the ten seconds of motion that gets somebody to stop scrolling. Whether that means cutting paths in Illustrator, compositing in Photoshop, animating in After Effects or building the whole thing in Blender, it\u2019s the same job to me: make it look like it was always supposed to exist.",
+      "Most of my professional work has been in entertainment. At Snow Commerce I made the storefront visuals and hero video edits for shows people actually watch, for Warner Bros., NBCUniversal and Legendary. Music is where a lot of my own work lives: posters that answer a song, a record that animates when it spins, a wheel built from Seed of Life geometry.",
+      "A lot of this portfolio is stuff nobody asked for. A sparkling drink with four philosophies. A bread festival that doesn\u2019t exist, which people keep mistaking for a real client. I make those because that\u2019s how I find out what I\u2019m actually good at, and because I can\u2019t really help it.",
+      "Outside of work, I run. First marathon in 2024, then back-to-back halves, usually with the same crew. I\u2019ve been baking sourdough since 2020. Both taught me the same thing design did: follow the steps, don\u2019t rush it, and trust that the reps add up.",
+      "I grew up loving Cincinnati and I still do: Skyline, Taglio\u2019s, the Flying Pig, all of it. I work from here with teams anywhere."
+    ],
+    skills: [
+      ['Key art & posters', 'Composited key art, posters and cover art in Photoshop and Illustrator.'],
+      ['3D & look development', 'Modeling, materials, lighting and rendering in Blender.'],
+      ['Motion', 'Hero video edits, title cuts and loops in After Effects and Blender.'],
+      ['Brand visuals', 'Identity, packaging and the campaign images that launch it.']
+    ],
+    photoNotes: ['Shot on 35mm, walking down the hill with friends.', 'Holding a print over my own face.', 'Flying Pig half marathon with the Pace Cadets. Round two.', 'Hand-turkey night.', 'Sourdough. A habit since 2020.', 'Camping trip. Paper-plate masks required.', 'Good wall, better company.'],
+''' + out[_b:]
+must("<dt>Based in</dt><dd>Cincinnati, Ohio · open to remote and on-site</dd>", "<dt>Based in</dt><dd>Cincinnati, Ohio · working remotely</dd>")
+must("      '<section class=\"mosaic\">' + a.photos.map(function (x) { return fig(x, 'Life outside the studio: running, baking and Cincinnati', '(max-width: 760px) 50vw, 300px'); }).join('') + '</section>' +",
+     "      '<section class=\"mosaic\">' + a.photos.map(function (x, i) { var n = (a.photoNotes || [])[i]; return '<div class=\"ph\">' + fig(x, n || 'Life outside the studio: running, baking and Cincinnati', '(max-width: 760px) 50vw, 300px') + (n ? '<p>' + esc(n) + '</p>' : '') + '</div>'; }).join('') + '</section>' +")
+must("' Jerrell Dante\\' Francisco · Cincinnati, OH</span>'", "' Jerrell Dant\u00e9 Francisco · Cincinnati, OH</span>'")
+must("<h2 class=\"h2\">I\\'m Jerrell Dante\\' Francisco.</h2>", "<h2 class=\"h2\">I\u2019m Jerrell Dant\u00e9 Francisco.</h2>")
+must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect-ratio: 16 / 10; }\n"
+     "#jf .mosaic .ph { break-inside: avoid; margin-bottom: 20px; }\n"
+     "#jf .mosaic .ph .fig { margin-bottom: 0; }\n"
+     "#jf .mosaic .ph p { margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted); text-wrap: pretty; }\n")
+
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
 print('wrote', name, len(out), 'chars (+%d)' % (len(out) - len(src)))
