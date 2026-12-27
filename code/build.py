@@ -1193,6 +1193,9 @@ must("#jf .mosaic .ph { break-inside: avoid; margin-bottom: 20px; }",
 # 45. Space above the contact band on every page, so the last row of content never sits against the red.
 must("#jf .closer.sp { margin-top: clamp(56px, 8vw, 112px); }",
      "#jf .closer, #jf .closer.sp { margin-top: clamp(64px, 8vw, 120px); }")
+# 46. About grid: the tan studio portrait is out; the at-the-desk studio photo takes its place.
+must("['" + _AB + "portrait_orange.jpg', 1600, 1200], ", "['" + _AB + "studio_desk.jpg', 1000, 667], ")
+must("'Headshot day at DAAP, 2025.', ", "'At the drawing board.', ")
 
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
