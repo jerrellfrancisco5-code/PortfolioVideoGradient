@@ -1194,6 +1194,13 @@ must("#jf .closer.sp { margin-top: clamp(56px, 8vw, 112px); }",
 # 46. About grid: the tan studio portrait is out; the at-the-desk studio photo takes its place.
 must("['" + _AB + "portrait_orange.jpg', 1600, 1200], ", "['" + _AB + "studio_desk.jpg', 1000, 667], ")
 must("'Headshot day at DAAP, 2025.', ", "'At the drawing board.', ")
+# 47. About grid: the campus orbit (shot from a small plane at dusk) as a silent looping tile, first in the grid.
+must("photos: [['" + _AB + "film_walk.jpg', 1565, 1037], ",
+     "photos: [['" + _AB + "campus_orbit.mp4', 960, 540, 'loop', '" + _AB + "campus_orbit_poster.jpg'], ['" + _AB + "film_walk.jpg', 1565, 1037], ")
+must("photoNotes: ['Shot on 35mm, walking down the hill with friends.', ",
+     "photoNotes: ['UC campus from the air, at dusk.', 'Shot on 35mm, walking down the hill with friends.', ")
+must("return '<div class=\"ph\">' + fig(x, n || 'Life outside the studio: running, baking and Cincinnati', '(max-width: 760px) 50vw, 300px') + (n ? ",
+     "return '<div class=\"ph\">' + (x[3] === 'loop' ? '<div class=\"fig vid\" style=\"cursor:auto;aspect-ratio:' + x[1] + ' / ' + x[2] + '\"><video autoplay muted loop playsinline preload=\"metadata\" poster=\"' + x[4] + '\" src=\"' + x[0] + '\" width=\"' + x[1] + '\" height=\"' + x[2] + '\" style=\"width:100%;height:100%;object-fit:cover;display:block\" aria-label=\"' + esc(n || 'Cincinnati from the air') + ', silent loop\"></video></div>' : fig(x, n || 'Life outside the studio: running, baking and Cincinnati', '(max-width: 760px) 50vw, 300px')) + (n ? ")
 
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
