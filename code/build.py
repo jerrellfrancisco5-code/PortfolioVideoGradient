@@ -867,59 +867,91 @@ _i = out.rindex("</style>"); out = out[:_i] + FLAG_CSS.replace("@@UI@@", BASE + 
 _t = re.search(r"  var THREAD = \{[^}]*\};", out); assert _t
 out = out.replace(_t.group(0), '  var THREAD = {"cans": "#651216", "snow": "#301f13", "vr": "#113a29", "legendary": "#651216", "levain": "#301f13", "itw": "#113a29", "tori": "#651216", "gilmore": "#113a29", "lotr": "#301f13", "abbott": "#651216", "got": "#113a29", "hotd": "#301f13"};')
 
-# 29. "3D & Motion": a reel page, not a case study. Black page, a final reel and a process reel side by side,
-#     then one wall of stills that open in the lightbox. Takes the Readymag page slot /7/ and sits second on the board.
-#     Every still is a frame of the finished piece: no clay or low-poly renders. Process lives only in the process reel.
+# 29. "3D & Motion" is a menu, top to bottom: one block per project, labelled, with its vertical cuts side by side
+#     (final next to process). Each project also has its own page for the story of how it was made: its cuts, then its
+#     stills. Stills are finished frames only. The projects borrow unlinked Readymag page slots (/8/ /9/ /10/ /5/).
 #     The Seed of Life coins are held back until they are re-rendered (some coins pass through the floor).
-_D3 = {"zoe_fish": [1080, 1920], "zoe_snake": [1080, 1920], "record_frames": [2400, 711], "pw_ring": [1080, 1920], "pw_sun": [1080, 1920], "pw_feather": [1080, 1920],
-       "wheel_final": [1080, 1350], "rib_coin": [1080, 1080], "rib_macro": [1080, 1080],
-       "st_zoe_a": [1080, 1920], "st_zoe_c": [1080, 1920], "st_wheel_b": [1080, 1920], "st_wheel_c": [1080, 1920]}
+_D3 = {"zoe_fish": [1080, 1920], "zoe_snake": [1080, 1920], "st_zoe_a": [1080, 1920], "st_zoe_c": [1080, 1920], "record_wide": [1920, 1080], "record_frames": [2400, 711],
+       "pw_ring": [1080, 1920], "pw_sun": [1080, 1920], "pw_feather": [1080, 1920],
+       "wheel_final": [1080, 1350], "st_wheel_b": [1080, 1920], "st_wheel_c": [1080, 1920], "rib_coin": [1080, 1080], "rib_macro": [1080, 1080]}
 def T3(n): return [BASE + '3d/' + n + '.jpg'] + _D3[n]
 def W3(n, cap): return {'m': T3(n), 'cap': cap}
+def V3(label, n): return {'label': label, 'src': BASE + '3d/' + n + '.mp4', 'poster': BASE + '3d/' + n + '_poster.jpg'}
+def SUB(uri, name, sub, cover, reels, wall, wide=None):
+    d = {'uri': uri, 'name': name, 'title': name, 'category': sub, 'eyebrow': '3D & Motion', 'cardTitle': sub, 'cardEyebrow': '3D & Motion',
+         'cover': T3(cover), 'accent': '#c9a24b', 'noHero': True, 'parent': 'threed', 'reels': reels, 'wall': wall, 'cta': "Need something built in 3D? Let's talk."}
+    if wide: d['heroImg'] = T3(wide)
+    return d
+SUBS = {
+    'zoe': SUB('8', 'Zoetrope Record', 'A record that animates as it spins', 'zoe_fish',
+               [V3('Final cut', 'zoe_final'), V3('Process', 'zoe_process')],
+               [[W3('zoe_fish', 'Fisheye'), W3('st_zoe_a', 'Sun'), W3('zoe_snake', 'Snake'), W3('st_zoe_c', 'Turntable')], [W3('record_wide', 'Fisheye, wide')], [W3('record_frames', 'Film frames')]], 'record_wide'),
+    'pwings': SUB('9', 'Pretty Wings', 'Title sequence in hanging gold', 'pw_sun',
+                  [V3('Final cut', 'pw_final')],
+                  [[W3('pw_ring', 'Ring'), W3('pw_sun', 'Sun'), W3('pw_feather', 'Feather')]]),
+    'wheel': SUB('10', 'We Ride', 'A wheel drawn from Seed of Life geometry', 'wheel_final',
+                 [V3('Final cut', 'wheel_final'), V3('Process', 'wheel_process')],
+                 [[W3('wheel_final', 'Chrome'), W3('st_wheel_b', 'Profile'), W3('st_wheel_c', 'Rim')]]),
+    'rib': SUB('5', 'Run It Back', 'A struck gold coin', 'rib_coin', [],
+               [[W3('rib_coin', 'Coin'), W3('rib_macro', 'Macro')]]),
+}
 THREED = {
     'focus': '50% 42%', 'uri': '7', 'name': '3D & Motion', 'eyebrow': 'Independent · 2026',
     'title': '3D & Motion', 'category': 'Modeling · Look development · Lighting · Animation',
     'cardTitle': '3D Modeling & Animation', 'cardEyebrow': 'Independent · 2026',
-    'cover': T3('zoe_fish'), 'heroImg': [BASE + '3d/record_wide.jpg', 1920, 1080], 'accent': '#c9a24b', 'noHero': True,
-    'reels': [
-        {'label': 'Final', 'src': BASE + '3d/reel_final.mp4', 'poster': BASE + '3d/reel_final_poster.jpg'},
-        {'label': 'Process', 'src': BASE + '3d/reel_process.mp4', 'poster': BASE + '3d/reel_process_poster.jpg'},
-    ],
-    'wall': [
-        [W3('zoe_fish', 'Zoetrope record · fisheye'), W3('pw_ring', 'Pretty Wings · ring'), W3('wheel_final', 'Wheel · chrome'), W3('rib_coin', 'Run It Back · coin'), W3('st_zoe_a', 'Zoetrope record · sun')],
-        [W3('pw_sun', 'Pretty Wings · sun'), W3('st_wheel_b', 'Wheel · profile'), W3('rib_macro', 'Run It Back · macro'), W3('zoe_snake', 'Zoetrope record · snake'), W3('st_zoe_c', 'Zoetrope record · turntable')],
-        [W3('st_wheel_c', 'Wheel · rim'), W3('pw_feather', 'Pretty Wings · feather'), W3('record_frames', 'Zoetrope record · film frames')],
-    ],
+    'cover': T3('zoe_fish'), 'heroImg': T3('record_wide'), 'accent': '#c9a24b', 'noHero': True,
+    'items': ['zoe', 'pwings', 'wheel', 'rib'],
     'cta': "Need something built in 3D? Let's talk.",
 }
-must("\n    snow: {\n", "\n    threed: " + js(THREED, 2).replace('"noHero": true', 'noHero: true') + ",\n    snow: {\n")
+_subs = ''.join("\n    " + k + ": " + js(v, 2).replace('"noHero": true', 'noHero: true') + "," for k, v in SUBS.items())
+must("\n    snow: {\n", "\n    threed: " + js(THREED, 2).replace('"noHero": true', 'noHero: true') + "," + _subs + "\n    snow: {\n")
 must("  order: ['cans', 'snow', 'vr', 'levain', 'itw', 'tori'],", "  order: ['cans', 'threed', 'snow', 'vr', 'levain', 'itw', 'tori'],")
+must("  ORDER.forEach(function (k) { ROUTES[P[k].uri] = k; });\n", "  ORDER.forEach(function (k) { ROUTES[P[k].uri] = k; });\n  ORDER.forEach(function (k) { (P[k].items || []).forEach(function (s) { ROUTES[P[s].uri] = s; }); });\n")
 must("  function project(k) {\n    var p = P[k], idx = ORDER.indexOf(k), nk = ORDER[(idx + 1) % ORDER.length], np = P[nk];\n",
+     "  function r3Reels(p) {\n"
+     "    if (!p.reels || !p.reels.length) return '';\n"
+     "    return '<div class=\"r3-reels n' + p.reels.length + '\">' + p.reels.map(function (r) { return '<div><div class=\"eyebrow\">' + esc(r.label) + '</div><video controls muted loop playsinline preload=\"metadata\" poster=\"' + r.poster + '\" src=\"' + r.src + '\" aria-label=\"' + esc(p.name + ', ' + r.label) + ', no sound\"></video></div>'; }).join('') + '</div>';\n"
+     "  }\n"
+     "  function r3Wall(p, rows) {\n"
+     "    return '<div class=\"r3-wall\">' + rows.map(function (row) { return '<div class=\"wrow\">' + row.map(function (x) { return '<figure class=\"fig\" data-lb=\"' + esc(x.m[0]) + '\" style=\"flex:' + (x.m[1] / x.m[2]).toFixed(4) + ' 1 0;aspect-ratio:' + x.m[1] + ' / ' + x.m[2] + '\">' + img(x.m, p.name + ' — ' + x.cap, '(max-width: 760px) 50vw, 620px') + '<figcaption>' + esc(x.cap) + '</figcaption></figure>'; }).join('') + '</div>'; }).join('') + '</div>';\n"
+     "  }\n"
      "  function reelPage(k) {\n"
-     "    var p = P[k], idx = ORDER.indexOf(k), nk = ORDER[(idx + 1) % ORDER.length], np = P[nk];\n"
+     "    var p = P[k], sub = !!p.parent, list = sub ? P[p.parent].items : ORDER, idx = list.indexOf(k), nk = list[(idx + 1) % list.length], np = P[nk];\n"
      "    var out = '<div class=\"page\"><main class=\"card r3\"><div class=\"wrap\">';\n"
-     "    out += '<section class=\"cs-head\"><div class=\"metarow\"><a class=\"eyebrow\" href=\"/work\">Work</a><span class=\"eyebrow\" style=\"color:var(--muted)\">/</span><span class=\"eyebrow\">' + esc(p.eyebrow) + '</span><span class=\"rule\"></span><span class=\"idx\">' + (idx + 1 < 10 ? '0' : '') + (idx + 1) + ' / ' + ORDER.length + '</span></div>' +\n"
+     "    out += '<section class=\"cs-head\"><div class=\"metarow\"><a class=\"eyebrow\" href=\"/work\">Work</a><span class=\"eyebrow\" style=\"color:var(--muted)\">/</span>' + (sub ? '<a class=\"eyebrow\" href=\"' + href(p.parent) + '\">' + esc(P[p.parent].name) + '</a>' : '<span class=\"eyebrow\">' + esc(p.eyebrow) + '</span>') + '<span class=\"rule\"></span><span class=\"idx\">' + (idx + 1 < 10 ? '0' : '') + (idx + 1) + ' / ' + list.length + '</span></div>' +\n"
      "      '<h1 class=\"display\">' + esc(p.title) + '</h1><p class=\"category\">' + esc(p.category) + '</p></section>';\n"
-     "    out += '<section class=\"r3-reels\">' + p.reels.map(function (r) { return '<div><div class=\"eyebrow\">' + esc(r.label) + '</div><video controls muted loop playsinline preload=\"metadata\" poster=\"' + r.poster + '\" src=\"' + r.src + '\" aria-label=\"' + esc(r.label) + ' reel, no sound\"></video></div>'; }).join('') + '</section>';\n"
-     "    out += '<section class=\"r3-wall\">' + p.wall.map(function (row) { return '<div class=\"wrow\">' + row.map(function (x) { return '<figure class=\"fig\" data-lb=\"' + esc(x.m[0]) + '\" style=\"flex:' + (x.m[1] / x.m[2]).toFixed(4) + ' 1 0;aspect-ratio:' + x.m[1] + ' / ' + x.m[2] + '\">' + img(x.m, '3D & Motion — ' + x.cap, '(max-width: 760px) 50vw, 420px') + '<figcaption>' + esc(x.cap) + '</figcaption></figure>'; }).join('') + '</div>'; }).join('') + '</section>';\n"
+     "    if (p.items) out += p.items.map(function (s, i) { var q = P[s];\n"
+     "      return '<section class=\"r3-proj rv\"><div class=\"metarow\"><span class=\"eyebrow\"><b>0' + (i + 1) + '</b></span><span class=\"rule\"></span><a class=\"eyebrow go\" href=\"' + href(s) + '\">View project <span aria-hidden=\"true\">→</span></a></div>' +\n"
+     "        '<a class=\"r3-name\" href=\"' + href(s) + '\"><h2>' + esc(q.name) + '</h2><p class=\"category\">' + esc(q.category) + '</p></a>' +\n"
+     "        (q.reels && q.reels.length ? r3Reels(q) : r3Wall(q, q.wall.slice(0, 1))) + '</section>'; }).join('');\n"
+     "    else { out += '<section class=\"r3-solo\">' + r3Reels(p) + '</section>'; out += '<section class=\"r3-stills\">' + r3Wall(p, p.wall) + '</section>'; }\n"
      "    out += '<a class=\"next\" href=\"' + href(nk) + '\">' + img(np.heroImg || np.cover, '', '(max-width: 760px) 100vw, 1240px', '', false, np.heroImg ? null : np.focus) + '<div><div class=\"eyebrow\">Next project</div><h2>' + esc(np.name) + '</h2></div><span class=\"round\" aria-hidden=\"true\">' + ARROW + '</span></a>';\n"
      "    out += closer(p.cta, true) + '</div></main></div>';\n"
      "    return out;\n"
      "  }\n"
-     "  function project(k) {\n    if (P[k].wall) return reelPage(k);\n    var p = P[k], idx = ORDER.indexOf(k), nk = ORDER[(idx + 1) % ORDER.length], np = P[nk];\n")
+     "  function project(k) {\n    if (P[k].wall || P[k].items) return reelPage(k);\n    var p = P[k], idx = ORDER.indexOf(k), nk = ORDER[(idx + 1) % ORDER.length], np = P[nk];\n")
 must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect-ratio: 16 / 10; }\n"
-     "#jf .card.r3 { background: #000; color: #f4efe6; --ink: #f4efe6; --muted: rgba(244,239,230,.62); --line: rgba(244,239,230,.16); --gold-ink: #c9a24b; }\n"
      "#jf .r3 .cs-head { padding-bottom: clamp(24px,3vw,40px); }\n"
-     "#jf .r3-reels { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px,2vw,28px); max-width: 860px; margin: 0 auto; }\n"
+     "#jf .r3 .cs-head a.eyebrow:hover { color: #f4efe6; }\n"
+     "#jf .r3-proj { padding: clamp(36px,5vw,72px) 0 clamp(20px,3vw,40px); }\n"
+     "#jf .r3-proj .go { transition: color .18s; }\n"
+     "#jf .r3-proj .go:hover { color: #f4efe6; }\n"
+     "#jf .r3-name { display: block; margin: 18px 0 clamp(20px,2.4vw,32px); }\n"
+     "#jf .r3-name h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px,3.6vw,52px); line-height: 1.02; transition: color .18s; }\n"
+     "#jf .r3-name:hover h2 { color: #c9a24b; }\n"
+     "#jf .r3-name .category { margin-top: 8px; }\n"
+     "#jf .r3-reels { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px,1.4vw,20px); max-width: 980px; margin: 0 auto; }\n"
+     "#jf .r3-reels.n1 { grid-template-columns: 1fr; max-width: 480px; }\n"
      "#jf .r3-reels .eyebrow { margin-bottom: 10px; }\n"
      "#jf .r3-reels video { display: block; width: 100%; aspect-ratio: 9 / 16; background: #000; object-fit: cover; }\n"
-     "#jf .r3-wall { margin-top: clamp(40px,6vw,88px); margin-bottom: clamp(40px,6vw,88px); }\n"
+     "#jf .r3-stills { margin: clamp(40px,6vw,88px) 0; }\n"
+     "#jf .r3-proj .r3-wall { max-width: 980px; margin: 0 auto; }\n"
      "#jf .r3-wall .wrow { display: flex; align-items: flex-start; }\n"
      "#jf .r3-wall .fig { border-radius: 0; background: #000; margin: 0; min-width: 0; }\n"
      "#jf .r3-wall .fig img { display: block; width: 100%; height: 100%; object-fit: cover; }\n"
      "#jf .r3-wall figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 12px 10px; font: 600 11px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.72)); opacity: 0; transition: opacity .2s ease; pointer-events: none; }\n"
      "#jf .r3-wall .fig:hover figcaption, #jf .r3-wall .fig:focus-visible figcaption { opacity: 1; }\n"
-     "@media (max-width: 760px) { #jf .r3-wall { columns: 2; column-gap: 0; } #jf .r3-wall .wrow { display: contents; } #jf .r3-wall .fig { break-inside: avoid; } #jf .r3-wall .fig img { height: auto; } }\n"
+     "@media (max-width: 760px) { #jf .r3-stills .r3-wall { columns: 2; column-gap: 0; } #jf .r3-stills .r3-wall .wrow { display: contents; } #jf .r3-stills .r3-wall .fig { break-inside: avoid; } #jf .r3-stills .r3-wall .fig img { height: auto; } }\n"
      "@media (hover: none) { #jf .r3-wall figcaption { opacity: 1; font-size: 9px; padding: 18px 8px 6px; } }\n")
 
 # 30. home board as a feed: a tight grid of covers on black. No text until you point at a tile; then the name, the
