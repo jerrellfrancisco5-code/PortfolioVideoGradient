@@ -953,7 +953,7 @@ window.JF_DATA = {
     var strip = LS.logos.map(function (l) { return '<span class="logo" style="--x:' + l[1] + ';--w:' + l[2] + ';--sh:' + LS.h + ';background-image:url(' + stripUrl + ')" role="img" aria-label="' + esc(l[0]) + '"></span>'; }).join('');
     return '<div class="hero" aria-hidden="true"><img class="poster" src="' + D.heroPoster + '" alt="" fetchpriority="high">' +
       '<iframe id="jf-hero-vid" title="Francisco embroidered flag" src="https://player.vimeo.com/video/' + D.heroVimeo + '?autoplay=1&muted=1&loop=1&playsinline=1&controls=0&title=0&byline=0&portrait=0&autopause=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" tabindex="-1"></iframe><div class="scrim"></div>' +
-      '<div class="kicker"><div class="eyebrow">' + esc(h.eyebrow) + '</div><h1>' + esc(h.headline) + '</h1></div><div class="cue">Scroll<i></i></div></div>' +
+      '<div class="kicker"><div class="eyebrow">' + esc(h.eyebrow) + '</div><h1>' + esc(h.headline) + '</h1></div></div>' +
       '<div class="spacer"></div>' +
       '<main class="card" id="jf-card"><div class="wrap">' +
       '<section class="sec positioning"><div class="eyebrow rv">' + esc(h.place) + '</div><h2 class="h2 rv">' + esc(h.positioning) + '</h2><p class="rv">' + esc(h.positioningBody) + '</p></section>' +
@@ -1423,6 +1423,11 @@ function fitPairs(scope) {
 
 /* project cards: 16:10 suits the wide covers; each cover carries its own focal point (focus: in the data) */
 #jf .tile .cover { aspect-ratio: 16 / 10; }
+#jf .hdr { background: #000; box-shadow: 0 1px 0 rgba(244,239,230,.10); --ink: #f4efe6; --gold-ink: #c9a24b; --gold-mark: #c9a24b; --white: #000; --paper: #000; --line: rgba(244,239,230,.16); }
+#jf .hdr nav, #jf .hdr.open nav { background-color: #000; }
+#jf .hdr .util .pill { height: auto; padding: 6px 2px; border: 0; border-radius: 0; background: linear-gradient(100deg, #c9a24b 0%, #c9a24b 42%, #fff1c2 50%, #c9a24b 58%, #c9a24b 100%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; font-weight: 700; letter-spacing: .14em; transition: background-position .9s cubic-bezier(.22,.61,.36,1), transform .25s ease-out, filter .25s ease-out; }
+#jf .hdr .util .pill:hover { background-position: 0 0; transform: translateY(-2px); filter: drop-shadow(0 6px 10px rgba(201,162,75,.45)); }
+#jf .spacer { height: 68vh; }
 #jf img[src*="/cans/face_"] { filter: invert(1); }
 #jf .card .fig:has(img[src*="/cans/face_"]), #jf .card :has(> img[src*="/cans/face_"]) { background: #000; }
 #jf .card { background: #000; color: #f4efe6; --ink: #f4efe6; --paper: #000; --muted: rgba(244,239,230,.62); --line: rgba(244,239,230,.16); --gold-ink: #c9a24b; box-shadow: none; }
