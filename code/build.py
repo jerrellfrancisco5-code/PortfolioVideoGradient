@@ -854,14 +854,13 @@ must("  var P = D.projects, ORDER = D.order;\n", """  var P = D.projects, ORDER 
   })();
 """)
 
-# 28. flag colors (from the banner fabric's own colorways): espresso page ground, warm cream page, oxblood red contact band,
-#     and a thin stripe under each card cover in pine green, oxblood or espresso.
+# 28. flag colors (from the banner fabric's own colorways): espresso page ground, warm cream page, oxblood red contact band.
+#     (The thin colored stripe under each card cover was removed Dec 26; the colors below still tint each card's hover shadow.)
 FLAG_CSS = """
 /* ---- flag colors ---- */
 #jf { --flag-green: #113a29; --flag-red: #651216; --flag-esp: #301f13; --white: #fbf7f0; background: #1c130c; }
 #jf .closer { background: linear-gradient(rgba(101,18,22,.74), rgba(58,10,13,.90)), var(--flag-red) url(@@UI@@satin_ink.jpg) center / cover; }
 #jf .closer .contact .email code { color: #e3c377; }
-#jf a.tile .cover { border-bottom: 4px solid var(--acc); }
 """
 _i = out.rindex("</style>"); out = out[:_i] + FLAG_CSS.replace("@@UI@@", BASE + "ui/") + out[_i:]
 _t = re.search(r"  var THREAD = \{[^}]*\};", out); assert _t
