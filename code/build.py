@@ -1031,6 +1031,12 @@ must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect
      "#jf .card .closer, #jf .card .next, #jf .card .on-dark { --paper: #f7f0ea; --paper-muted: rgba(247,240,234,.7); }\n"
      "#jf .card .tile .meta { --ink: #15120f; --muted: rgba(21,18,15,.64); }\n")
 
+# 34. Philosophy Cans character faces: the line art is black on transparent, so it vanished on the black page.
+#     The faces are now white line on pitch black, on the page and in the lightbox.
+must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect-ratio: 16 / 10; }\n"
+     "#jf img[src*=\"/cans/face_\"] { filter: invert(1); }\n"
+     "#jf .card .fig:has(img[src*=\"/cans/face_\"]), #jf .card :has(> img[src*=\"/cans/face_\"]) { background: #000; }\n")
+
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
 print('wrote', name, len(out), 'chars (+%d)' % (len(out) - len(src)))

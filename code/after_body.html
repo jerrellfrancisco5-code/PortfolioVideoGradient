@@ -1423,6 +1423,8 @@ function fitPairs(scope) {
 
 /* project cards: 16:10 suits the wide covers; each cover carries its own focal point (focus: in the data) */
 #jf .tile .cover { aspect-ratio: 16 / 10; }
+#jf img[src*="/cans/face_"] { filter: invert(1); }
+#jf .card .fig:has(img[src*="/cans/face_"]), #jf .card :has(> img[src*="/cans/face_"]) { background: #000; }
 #jf .card { background: #000; color: #f4efe6; --ink: #f4efe6; --paper: #000; --muted: rgba(244,239,230,.62); --line: rgba(244,239,230,.16); --gold-ink: #c9a24b; box-shadow: none; }
 #jf .card .fig { border-radius: 0; background: #0b0b0b; }
 #jf .card .outcome { background: #0d0d0d; color: #f4efe6; box-shadow: inset 0 0 0 1px rgba(244,239,230,.12); border-radius: 0; }
