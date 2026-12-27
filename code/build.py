@@ -792,6 +792,9 @@ must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n",
 # the logos take one flat color, the same gold as the "Cincinnati, OH · Remote" label, through a small SVG filter
 # (a CSS mask was tried first and failed on the live domain: the image CDN doesn't allow cross-origin masks)
 must("'<div class=\"marquee\" aria-label=\"Clients\">", "'<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\"><filter id=\"jf-gold\" color-interpolation-filters=\"sRGB\"><feFlood flood-color=\"#8a6a2c\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/></filter></svg><div class=\"marquee\" aria-label=\"Clients\">")
+# four copies of the logo set instead of two, so the row never runs out on very wide screens (the loop still shifts by half)
+_m = "<div class=\"set\" aria-hidden=\"true\">' + strip.replace(/ role=\"img\" aria-label=\"[^\"]*\"/g, '') + '</div></div></div></section>'"
+must(_m, "' + [1, 2, 3].map(function () { return '<div class=\"set\" aria-hidden=\"true\">' + strip.replace(/ role=\"img\" aria-label=\"[^\"]*\"/g, '') + '</div>'; }).join('') + '</div></div></section>'")
 
 # 24. home: the "Selected work" carousel and "The full board" heading are removed. With seven projects a second menu
 #     isn't needed; the page goes from the client logos straight into the board, strongest visuals first.
