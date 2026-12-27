@@ -1156,7 +1156,7 @@ must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect
      "#jf .gold-ink, #jf .hdr nav a, #jf .hdr nav span { background: " + _TXT + "; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }\n"
      "#jf .hdr nav a { font-weight: 600; transition: filter .2s ease, border-color .18s; }\n"
      "#jf .hdr nav a:hover, #jf .hdr nav a.on { filter: brightness(1.28); }\n"
-     "#jf .hdr .mark svg { overflow: visible; height: 24px; shape-rendering: geometricPrecision; }\n"
+     "#jf .hdr .mark svg { overflow: visible; height: 21px; shape-rendering: geometricPrecision; }\n"
      "@media (max-width: 760px) { #jf .hdr .mark svg { height: 18px; } }\n"
      "#jf .hdr .util .pill { background: linear-gradient(100deg, rgba(255,241,194,0) 42%, rgba(255,246,214,.95) 50%, rgba(255,241,194,0) 58%) 100% 0 / 260% 100%, " + _TXT + "; -webkit-background-clip: text; background-clip: text; filter: brightness(1.12) saturate(1.05); }\n"
      "#jf .hdr .util .pill:hover { background-position: 0 0, center, center; filter: brightness(1.2) drop-shadow(0 6px 10px rgba(201,162,75,.45)); }\n"
