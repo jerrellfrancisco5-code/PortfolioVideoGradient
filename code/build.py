@@ -683,6 +683,186 @@ BLEED_CSS = """
 """
 must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect-ratio: 16 / 10; }\n" + BLEED_CSS)
 
+# 22. Visual designer pivot (Dec 2026). The site now leads with graphics, 3D and compositing:
+#     - home copy, stats and bio reworded; "Remote" added to the place line
+#     - board order led by the most visual work; the five Snow Commerce storefront pages leave the board and live only on the
+#       Snow Commerce hub (their pages still exist and still open from there)
+#     - Snow Commerce is one page about visuals only: the two After Effects hero videos side by side, the Abigail scene, the MSNBC
+#       comps, then the visual sections of each storefront. Layout and UI sections (product carousels, card systems, category
+#       splits), the NBC collection banners, the LAPD banners and the Flintstones comp are left out on purpose.
+#       Lord of the Rings is out entirely until its mockups are finished (they still show placeholder text).
+#     - a plain-text summary and structured data so search engines and AI agents can read who he is without running the page
+must("    eyebrow: 'Brand & Campaign Designer',\n    headline: 'For Entertainment, Media, And Live Events',\n    place: 'Cincinnati, OH',",
+     "    eyebrow: 'Visual & Brand Designer',\n    headline: 'Graphics, 3D And Compositing',\n    place: 'Cincinnati, OH · Remote',")
+must("    positioning: 'Brand identity, campaign creative and UI/UX for the worlds people already love.',",
+     "    positioning: 'Brand visuals, 3D and compositing for the worlds people already love.',")
+must("    positioningBody: 'I design the moments where a franchise meets its fans: storefronts, posters, sizzle reels and the systems that hold them together.',",
+     "    positioningBody: 'I make the images that sell the thing: composited key art, product scenes, posters and motion, built remotely for teams anywhere.',")
+must("    selected: ['snow', 'tori', 'levain', 'cans', 'vr'],", "    selected: ['cans', 'snow', 'vr', 'legendary', 'levain'],")
+must("      snow: ['Snow Commerce · 2023', \"High-impact e-commerce design for entertainment's biggest brands\"],",
+     "      snow: ['Snow Commerce · 2023', \"Storefront visuals and motion for entertainment's biggest brands\"],")
+must("      legendary: ['Legendary · 2023', 'Legendary Funko Pops']", "      legendary: ['Legendary · 2023', 'Product compositing and scene design']")
+must("    bio: \"A graphic designer based in Cincinnati, Ohio, working across entertainment, media and live events. At Snow Commerce I designed and composited storefronts for Warner Bros. properties; on my own time I build festival identities, poster series and the occasional flag.\",",
+     "    bio: \"A visual designer based in Cincinnati, Ohio, working remotely across entertainment, media and consumer brands. At Snow Commerce I designed and composited storefronts and campaign banners for Warner Bros., NBCUniversal and Legendary; on my own time I build 3D product scenes, poster series and the occasional flag.\",")
+must("      ['Brand · Campaign · UI/UX', 'Three disciplines, one system'],", "      ['Graphics · 3D · Compositing', 'Three crafts, one eye'],")
+must("      ['Cincinnati, OH', 'Available for remote and on-site projects']", "      ['Cincinnati, OH · Remote', 'Working with teams anywhere']")
+must("  order: ['snow', 'tori', 'levain', 'cans', 'vr', 'itw', 'legendary', 'got', 'hotd', 'abbott', 'gilmore', 'lotr'],",
+     "  order: ['cans', 'snow', 'vr', 'legendary', 'levain', 'itw', 'tori'],")
+must("<h1 class=\"display\">Brand, campaign and UI/UX for the worlds people already love.</h1>",
+     "<h1 class=\"display\">Graphics, 3D and compositing for the worlds people already love.</h1>")
+
+# Snow Commerce: compositing first
+must("      title: \"High-impact e-commerce for entertainment's biggest brands\",\n      category: 'UI/UX design, visual compositing & campaign creative',\n      cardTitle: 'High-Impact E-Commerce Design', cardEyebrow: 'Snow Commerce · eCommerce',",
+     "      title: \"Storefront visuals and motion for entertainment's biggest brands\",\n      category: 'Storefront visuals, motion editing & compositing',\n      cardTitle: 'Storefront Visuals & Motion', cardEyebrow: 'Snow Commerce · 2023',")
+must("      facts: { Role: 'Design co-op', Client: 'Warner Bros. Shop and Legendary Shop, via Snow Commerce', Year: '2023' },\n      tags: ['UI/UX Design', 'Visual Compositing', 'Campaign Creative', 'E-Commerce Design', 'Agency Collaboration'],",
+     "      facts: { Role: 'Design co-op', Client: 'Warner Bros., NBCUniversal, MSNBC and Legendary shops, via Snow Commerce', Year: '2023' },\n      tags: ['Storefront Visuals', 'Motion Editing', 'Visual Compositing'],")
+must("      summary: [\"At Snow Commerce I designed and composited high-converting product pages and storefronts for some of the biggest names in entertainment, translating IP like Game of Thrones, House of the Dragon and Abbott Elementary into shopping experiences that felt native to each brand.\"],",
+     "      summary: [\"At Snow Commerce I produced the visuals for client storefronts: hero videos cut in After Effects, promo banners and product comps for some of the biggest names in entertainment, built to feel native to each brand and still sell the product.\"],")
+must("        ['My approach', 'Treat every storefront section as a campaign moment: composited key art, staged product and editorial layouts.'],\n        ['The range', 'Six storefronts across UI/UX, compositing and motion, from wireframe to launch.']\n      ],\n      hub: ['abbott', 'got', 'hotd', 'gilmore', 'lotr', 'legendary']",
+     "        ['My approach', 'Treat every banner and storefront section as a campaign moment: composited key art, staged product and editorial layouts.'],\n        ['The range', 'Hero videos, product scenes, social comps and storefront key art.']\n      ],\n      sections: @@SNOW_SECTIONS@@,\n      noHero: true,\n      fold: { legendary: ['Funko Pops', 'New arrivals banner'], gilmore: ['Hero'], abbott: ['Hero', 'Fan favorites'] }")
+_SD = {"lapd_oscars": [2000, 750], "lapd_superbowl": [2000, 750], "abigail": [2000, 752], "flintstones": [667, 700], "msnbc_mugs": [1080, 1080], "msnbc_allin": [1080, 1080],
+       "msnbc_story": [1088, 1928], "nbc_community": [600, 700], "nbc_nope": [600, 700], "nbc_snl": [600, 655], "nbc_office": [600, 658], "nbc_parks": [600, 658]}
+def SN(n): return [BASE + 'snow/' + n + '.jpg'] + _SD[n]
+SNOW_SECTIONS = [
+    {'title': 'Hero video refresh', 'sub': 'Web edit · After Effects',
+     'body': ["The Game of Thrones and House of the Dragon storefronts on the WB Shop each needed their hero video refreshed. I cut both in After Effects, working through round after round of feedback until each series was down to one short, seamless sequence."],
+     'videos': ['689d315c988d1ed8411839c9/fS4P_Iat4oReYc0pB48ge', '689d2ed71778e5504c438a3e/DM0PXW4ZfP519qP_KWSem']},
+    {'title': 'Product scene', 'sub': 'Compositing & lighting',
+     'body': ["The launch banner for Abigail on the NBCUniversal shop. The merchandise is the cast: flat product shots staged into a scene with its own light and depth, so a T-shirt and a mug read like key art."],
+     'media': [SN('abigail')]},
+    {'title': 'Social product comps', 'sub': 'Product staging for social',
+     'body': ["Square comps for MSNBC show merchandise: mugs stacked, tilted and lit against sets and graphic backdrops instead of sitting on a white sweep."],
+     'pair': [SN('msnbc_mugs'), SN('msnbc_allin')]},
+]
+must("      sections: @@SNOW_SECTIONS@@,", "      sections: " + js(SNOW_SECTIONS, 3) + ",")
+# on a hub page the work comes first, then the list of sub-projects
+_hub = "    if (p.hub) out += '<section class=\"deliv\"><div class=\"metarow rv\"><span class=\"eyebrow\">The storefronts</span>"
+_i = out.index(_hub); _j = out.index("\n", _i) + 1
+_sec = "    if (p.sections) out += p.sections.map(function (s, i) { return section(k, p, s, i); }).join('');\n"
+assert out[_j:_j + len(_sec)] == _sec, 'hub/sections order changed'
+out = out[:_i] + _sec + out[_i:_j] + out[_j + len(_sec):]
+
+# readable without JavaScript: a short text summary and schema.org data, placed at the very top of the code
+SEO = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jerrell Francisco","alternateName":"Studio Francisco","jobTitle":"Visual & Brand Designer","description":"Visual and brand designer working remotely from Cincinnati, Ohio. Graphics, 3D and compositing for entertainment, media and consumer brands, with work for Warner Bros., NBCUniversal, MSNBC and Legendary.","url":"https://jerrellfrancisco.design/","email":"mailto:jerrellfrancisco5@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Cincinnati","addressRegion":"OH","addressCountry":"US"},"knowsAbout":["Visual design","Brand design","Compositing","Key art","Poster design","3D rendering","Motion design","Packaging design"],"sameAs":["https://www.linkedin.com/in/jerrell-francisco-12358223a/","https://www.behance.net/jerrellfrancis4"]}</script>
+<noscript><div style="max-width:720px;margin:40px auto;padding:0 20px;font:16px/1.6 sans-serif">
+<h1>Jerrell Francisco, Visual &amp; Brand Designer</h1>
+<p>Graphics, 3D and compositing for entertainment, media and consumer brands. Based in Cincinnati, Ohio, working remotely with teams anywhere.</p>
+<h2>What I do</h2>
+<ul><li>Composited key art, campaign banners and product scenes</li><li>Posters and album art</li><li>3D product visuals and motion in Blender and After Effects</li><li>Brand identity for events and consumer products</li></ul>
+<h2>Selected work</h2>
+<ul><li><a href="/philosophy-cans/">Philosophy Cans</a>: packaging, characters, 3D and motion for a concept drink brand</li><li><a href="/snowcommerce/">Snow Commerce</a>: compositing and campaign visuals for Warner Bros., NBCUniversal, MSNBC and Legendary shops</li><li>Visual Response: an ongoing poster and key art series</li><li><a href="/legendary/">Legendary</a>: product compositing and scene design</li><li>Lévain: brand identity and event campaign</li><li>Into The Woods Fest: festival identity</li><li><a href="/tori-richard-kahala/">Tori Richard &amp; Kahala</a>: campaign design for two heritage aloha brands</li></ul>
+<h2>Start a project</h2>
+<p>Email <a href="mailto:jerrellfrancisco5@gmail.com">jerrellfrancisco5@gmail.com</a> with what you need, your deadline and your budget range.</p>
+</div></noscript>
+"""
+assert 'application/ld+json' not in out
+out = SEO + out
+
+# a section can hold several videos side by side (stacked on phones)
+must("    if (s.videoHere && p.video) m += player(p.video);", "    if (s.videoHere && p.video) m += player(p.video);\n    if (s.videos) m += '<div class=\"vrow' + (s.videos.length === 1 ? ' one' : '') + '\">' + s.videos.map(player).join('') + '</div>';")
+must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect-ratio: 16 / 10; }\n#jf .vrow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }\n#jf .vrow.one { grid-template-columns: 1fr; }\n@media (max-width: 760px) { #jf .vrow { grid-template-columns: 1fr; } }\n")
+
+# Snow Commerce is one page: every storefront done there is appended to it as sections (no hub, no sub-pages to click into),
+# and the floating-laptop hero is dropped so the hero videos come first.
+must("  var P = D.projects, ORDER = D.order;\n", """  var P = D.projects, ORDER = D.order;
+  (function () {
+    var s = P.snow; if (!s || !s.fold) return;
+    Object.keys(s.fold).forEach(function (k) {
+      var q = P[k], keep = s.fold[k]; if (!q || !q.sections) return;
+      q.sections.forEach(function (sec, i) {
+        if (keep.indexOf(sec.title) < 0) return;
+        var c = {}, x; for (x in sec) c[x] = sec[x];
+        c.title = q.name + ' · ' + sec.title;
+        if (i === 0 && q.summary) c.body = [q.summary[0]].concat(sec.body || []);
+        if (sec.videoHere && q.video) { c.videoHere = false; c.videos = [q.video]; }
+        s.sections.push(c);
+      });
+    });
+  })();
+""")
+must("  function heroMedia(k, p) {\n", "  function heroMedia(k, p) {\n    if (p.noHero) return '';\n")
+
+# 23. home: the "Work focused on transforming ideas..." statement is removed (it repeated the intro above it).
+#     Only the scrolling client logos remain: no box, gold on the page color, running the full width of the page.
+_a = out.index("      '<section class=\"statement on-dark rv\" aria-label=\"Statement\"><p class=\"big roll\"")
+_b = out.index("+ '</p>' +\n", _a) + len("+ '</p>' +\n")
+out = out[:_a] + "      '<section class=\"statement logos on-dark rv\" aria-label=\"Clients\">' +\n" + out[_b:]
+must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n",
+     "#jf .tile .cover { aspect-ratio: 16 / 10; }\n#jf .statement.logos.logos { --bleed: calc((100vw - min(100vw - 4 * var(--inset), max(1240px, 68vw))) / 2 + clamp(18px, 4vw, 56px)); background: none; box-shadow: none; border-radius: 0; padding: 0; margin-inline: calc(-1 * var(--bleed)); }\n#jf .statement.logos .marquee { margin: 0; border-top: 0; padding-block: clamp(18px, 2.2vw, 30px); }\n#jf .statement.logos .marquee .logo { background-image: none !important; background-color: var(--gold-ink); opacity: 1; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: auto 100%; mask-size: auto 100%; -webkit-mask-position: calc(var(--lh) * var(--x) / var(--sh) * -1) 0; mask-position: calc(var(--lh) * var(--x) / var(--sh) * -1) 0; }\n")
+# the logos are drawn as a mask so they can take one flat color: the same gold as the "Cincinnati, OH · Remote" label
+must('\';background-image:url(\' + stripUrl + \')" role="img"', '\';background-image:url(\' + stripUrl + \');-webkit-mask-image:url(\' + stripUrl + \');mask-image:url(\' + stripUrl + \')" role="img"')
+
+# 24. home: the "Selected work" carousel and "The full board" heading are removed. With seven projects a second menu
+#     isn't needed; the page goes from the client logos straight into the board, strongest visuals first.
+_a = out.index("      '<section class=\"sec\" id=\"work\"><div class=\"head-row\"><div><div class=\"eyebrow\">Selected work</div>")
+_b = out.index("<h2 class=\"h2\">The full board.</h2></div></div><div class=\"board\">", _a) + len("<h2 class=\"h2\">The full board.</h2></div></div>")
+out = out[:_a] + "      '<section class=\"sec\" id=\"work\">" + out[_b:]
+
+# 25. project cards: square corners, and on the board each project is one full-width card (the width of the old pair), stacked.
+CARD_CSS = """
+/* ---- board: one full-width card per project, sharp corners ---- */
+#jf a.tile.tile.tile, #jf a.tile.tile .cover { border-radius: 0; }
+#jf .board.board.board { grid-template-columns: 1fr; gap: clamp(26px, 3vw, 44px); }
+#jf .board.board a.tile .cover { aspect-ratio: 2 / 1; }
+@media (max-width: 760px) { #jf .board.board a.tile .cover { aspect-ratio: 4 / 3; } }
+"""
+_i = out.rindex("</style>"); out = out[:_i] + CARD_CSS + out[_i:]
+
+# 26. covers picked Dec 26 (still images instead of loops), Legendary moves under Snow Commerce only, wide cards get larger image sizes.
+_GH = BASE
+must("      cover: [\"" + _GH + "cans/lineup_dark.jpg\", 2000, 1125],", "      cover: [\"" + _GH + "cans/still_diagonal.jpg\", 1600, 1600],")
+must("      motion: \"" + _GH + "cans/loops/loop_gravityfall.mp4\",\n", "")
+must("      cover: ['image-0749b45c-08cb-4b3d-b2a9-14e3ee848422.png', 476, 308],", "      cover: ['" + _GH + "snow/abigail.jpg', 2000, 752],")
+must("    snow: {\n      focus: '50% 45%',", "    snow: {\n      focus: '62% 50%',")
+must(", motion: '" + _GH + "covers/vr.mp4',", ",")
+must("      cover: ['image-fb52fc87-e56c-4a7c-9271-02c37c1f52b8.png', 475, 307],", "      cover: ['image-6871a5f6-ccf1-4e72-b0c0-48a55343a1c7.jpg', 4000, 3000],")
+must(", motion: '" + _GH + "covers/levain.mp4',", ",")
+must("      cover: [\"" + _GH + "tori/ad_tilecabana_1_4x5.jpg\", 1080, 1350],", "      cover: [\"" + _GH + "tori/email_anatomy_fold.jpg\", 1100, 1375],")
+must("    tori: {\n      focus: \"50% 22%\",", "    tori: {\n      focus: \"50% 46%\",")
+must("  order: ['cans', 'snow', 'vr', 'legendary', 'levain', 'itw', 'tori'],", "  order: ['cans', 'snow', 'vr', 'levain', 'itw', 'tori'],")
+must("return tile(k); }", "return tile(k, '(max-width: 760px) 100vw, 1240px'); }", 3)
+must("      motion: \"" + _GH + "tori/loop_bestselling.mp4\",\n", "")
+
+# 27. trims (Dec 26): each page keeps only the work that shows visuals or a brand system.
+#     Into The Woods Fest: drink menu / Venmo sign and the printer mockup are out; vendor cards cut to 8; day-of photos cut to 6.
+#     Tori Richard & Kahala: email campaigns, retail print and the two full-length emails are out; paid social, animated heroes and
+#     product imagery stay. The page is retitled to match.
+must("  var P = D.projects, ORDER = D.order;\n", """  var P = D.projects, ORDER = D.order;
+  (function () {
+    var w = P.itw, t = P.tori;
+    if (w && w.sections) {
+      w.sections.forEach(function (s) {
+        if (s.title === 'Event collateral & print') { delete s.pair; if (s.media) s.media = s.media.slice(0, 1); }
+        if (s.title === 'Social media campaign' && s.media) s.media = s.media.slice(0, 8);
+      });
+      if (w.outcome && w.outcome.gallery) w.outcome.gallery = w.outcome.gallery.slice(0, 6);
+    }
+    if (t && t.sections) {
+      t.sections = t.sections.filter(function (s) { return ['Paid ads & paid social', 'Animated heroes', 'Product imagery'].indexOf(s.title) >= 0; })
+        .sort(function (a, b) { var o = ['Paid ads & paid social', 'Animated heroes', 'Product imagery']; return o.indexOf(a.title) - o.indexOf(b.title); });
+      if (t.outcome) { delete t.outcome.media; delete t.outcome.mediaNote; delete t.outcome.quote; }
+      t.title = 'Campaign visuals for two heritage aloha brands';
+      t.category = 'Paid social, motion & product imagery';
+      t.cardTitle = 'Campaign Visuals for Two Heritage Brands';
+      t.tags = ['Paid Social', 'Motion & Color Grade', 'Retouching & Compositing'];
+      t.cta = "Have a campaign that needs visuals? Let's talk.";
+    }
+  })();
+""")
+
+# 28. flag colors (from the banner fabric's own colorways): espresso page ground, warm cream page, oxblood red contact band,
+#     and a thin stripe under each card cover in pine green, oxblood or espresso.
+FLAG_CSS = """
+/* ---- flag colors ---- */
+#jf { --flag-green: #113a29; --flag-red: #651216; --flag-esp: #301f13; --white: #fbf7f0; background: #1c130c; }
+#jf .closer { background: linear-gradient(rgba(101,18,22,.74), rgba(58,10,13,.90)), var(--flag-red) url(@@UI@@satin_ink.jpg) center / cover; }
+#jf .closer .contact .email code { color: #e3c377; }
+#jf a.tile .cover { border-bottom: 4px solid var(--acc); }
+"""
+_i = out.rindex("</style>"); out = out[:_i] + FLAG_CSS.replace("@@UI@@", BASE + "ui/") + out[_i:]
+_t = re.search(r"  var THREAD = \{[^}]*\};", out); assert _t
+out = out.replace(_t.group(0), '  var THREAD = {"cans": "#651216", "snow": "#301f13", "vr": "#113a29", "legendary": "#651216", "levain": "#301f13", "itw": "#113a29", "tori": "#651216", "gilmore": "#113a29", "lotr": "#301f13", "abbott": "#651216", "got": "#113a29", "hotd": "#301f13"};')
+
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
 print('wrote', name, len(out), 'chars (+%d)' % (len(out) - len(src)))
