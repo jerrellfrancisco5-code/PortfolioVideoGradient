@@ -867,6 +867,40 @@ _i = out.rindex("</style>"); out = out[:_i] + FLAG_CSS.replace("@@UI@@", BASE + 
 _t = re.search(r"  var THREAD = \{[^}]*\};", out); assert _t
 out = out.replace(_t.group(0), '  var THREAD = {"cans": "#651216", "snow": "#301f13", "vr": "#113a29", "legendary": "#651216", "levain": "#301f13", "itw": "#113a29", "tori": "#651216", "gilmore": "#113a29", "lotr": "#301f13", "abbott": "#651216", "got": "#113a29", "hotd": "#301f13"};')
 
+# 29. a new project, "3D & Motion": his Blender work as its own page, separate from Visual Response and the key art.
+#     The Seed of Life coins are held back until they are re-rendered (some coins pass through the floor).
+#     It takes the Readymag page slot /7/ (the old Game of Thrones page, which is no longer linked) and sits second on the board.
+_D3 = {"record_clay": [1080, 1080], "record_color": [1080, 1080], "record_frames": [2400, 711], "pw_ring": [1080, 1920], "pw_sun": [1080, 1920], "pw_feather": [1080, 1920],
+       "coins_a": [1080, 1080], "coins_b": [1080, 1080], "wheel_clay": [1080, 1350], "wheel_final": [1080, 1350], "rib_coin": [1080, 1080], "rib_macro": [1080, 1080]}
+def T3(n): return [BASE + '3d/' + n + '.jpg'] + _D3[n]
+THREED = {
+    'focus': '50% 55%', 'uri': '7', 'name': '3D & Motion', 'eyebrow': 'Independent · 2026',
+    'title': '3D modeling and motion', 'category': '3D modeling, look development & animation',
+    'cardTitle': '3D Modeling & Animation', 'cardEyebrow': 'Independent · 2026',
+    'cover': T3('record_color'), 'accent': '#c9a24b', 'noHero': True,
+    'facts': {'Role': 'Creator', 'Tools': 'Blender', 'Year': '2026'},
+    'tags': ['3D Modeling', 'Look Development', 'Lighting', 'Animation'],
+    'summary': ["Objects built from scratch in Blender: modeled, textured, lit and animated. Each one is shown here as stills from its film, and where it helps, next to the bare clay model."],
+    'sections': [
+        {'title': 'Zoetrope record', 'sub': 'Modeling & look development',
+         'body': ["A record built as a zoetrope: sculpted figures rise through a ring of holes around the label, so the disc animates as it turns.",
+                  "Shown as the clay model beside the finished render, then as frames from the turntable film."],
+         'pair': [T3('record_clay'), T3('record_color')], 'media2': [T3('record_frames')]},
+        {'title': 'Pretty Wings', 'sub': 'Title frames',
+         'body': ["Three frames from a film built around hanging gold: a ring, a hammered sphere and a feather on twisted cord."],
+         'trio': [T3('pw_ring'), T3('pw_sun'), T3('pw_feather')]},
+        {'title': 'Wheel', 'sub': 'Clay to chrome',
+         'body': ["A wheel drawn from Seed of Life geometry, shown as the clay model and the finished chrome."],
+         'pair': [T3('wheel_clay'), T3('wheel_final')]},
+        {'title': 'Run It Back', 'sub': 'Sculpted coin',
+         'body': ["A struck gold coin with a portrait in relief, shown whole and in macro."],
+         'pair': [T3('rib_coin'), T3('rib_macro')]},
+    ],
+    'cta': "Need something built in 3D? Let's talk.",
+}
+must("\n    snow: {\n", "\n    threed: " + js(THREED, 2).replace('"noHero": true', 'noHero: true') + ",\n    snow: {\n")
+must("  order: ['cans', 'snow', 'vr', 'levain', 'itw', 'tori'],", "  order: ['cans', 'threed', 'snow', 'vr', 'levain', 'itw', 'tori'],")
+
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
 print('wrote', name, len(out), 'chars (+%d)' % (len(out) - len(src)))
