@@ -1134,33 +1134,16 @@ must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect
      "@media (max-width: 1000px) { #jf .ka-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }\n"
      "@media (max-width: 760px) { #jf .ka-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; } }\n")
 
-# 41. header gold: the flat gold washed out on black. The wordmark, the nav links and Resume are now filled with the
-#     spun-gold texture and carry a light inner shadow (soft dark at the top edge, a bright lip at the bottom; kept gentle and backed by a hairline gold stroke so the thin strokes of the wordmark do not break up at small sizes), so they read as
-#     metal. One reusable recipe: class "gold-ink" for text, wmGold() for the wordmark.
-_GOLD = 'https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/assets/ui/gold_spun.jpg'
+# 41. header wordmark: flat tan gold (his call, 27 Dec: the textured gold with an inner shadow was tried and reverted).
+#     The only thing kept from that pass is a hairline stroke in the same flat gold, so the thin strokes of the
+#     wordmark stay solid at header size. The textured version is saved as patch41_textured_gold_backup.py.
 must("  /* ---------- shared chrome ---------- */\n",
-     "  function wmGold(label) { return '<svg viewBox=\"0 0 1384.62 207.48\" role=\"img\" aria-label=\"' + esc(label || 'Francisco') + '\"><defs>' +\n"
-     "    '<pattern id=\"jf-gt\" patternUnits=\"userSpaceOnUse\" width=\"1384.62\" height=\"207.48\"><image href=\"" + _GOLD + "\" x=\"0\" y=\"-69\" width=\"1384.62\" height=\"346\" preserveAspectRatio=\"none\"/></pattern>' +\n"
-     "    '<filter id=\"jf-gi\" x=\"-2%\" y=\"-12%\" width=\"104%\" height=\"124%\" color-interpolation-filters=\"sRGB\">' +\n"
-     "    '<feComponentTransfer in=\"SourceGraphic\" result=\"lit\"><feFuncR type=\"linear\" slope=\"1.18\" intercept=\".03\"/><feFuncG type=\"linear\" slope=\"1.14\" intercept=\".02\"/><feFuncB type=\"linear\" slope=\"1.02\"/></feComponentTransfer>' +\n"
-     "    '<feGaussianBlur in=\"SourceAlpha\" stdDeviation=\"1.4\"/><feOffset dy=\"2.2\" result=\"o1\"/><feComposite in=\"SourceAlpha\" in2=\"o1\" operator=\"out\" result=\"s1\"/><feFlood flood-color=\"#4a2f00\" flood-opacity=\".45\"/><feComposite in2=\"s1\" operator=\"in\" result=\"dark\"/>' +\n"
-     "    '<feGaussianBlur in=\"SourceAlpha\" stdDeviation=\"1\"/><feOffset dy=\"-1.8\" result=\"o2\"/><feComposite in=\"SourceAlpha\" in2=\"o2\" operator=\"out\" result=\"s2\"/><feFlood flood-color=\"#fff3c8\" flood-opacity=\".7\"/><feComposite in2=\"s2\" operator=\"in\" result=\"lip\"/>' +\n"
-     "    '<feMerge><feMergeNode in=\"lit\"/><feMergeNode in=\"dark\"/><feMergeNode in=\"lip\"/></feMerge></filter></defs>' +\n"
-     "    '<path fill=\"url(#jf-gt)\" stroke=\"url(#jf-gt)\" stroke-width=\"4.5\" stroke-linejoin=\"round\" filter=\"url(#jf-gi)\" d=\"' + WM_PATH + '\"/></svg>'; }\n"
+     "  function wmGold(label) { return '<svg viewBox=\"0 0 1384.62 207.48\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"' + esc(label || 'Francisco') + '\"><path d=\"' + WM_PATH + '\"/></svg>'; }\n"
      "  /* ---------- shared chrome ---------- */\n")
 must("      '<a class=\"mark\" href=\"/\" aria-label=\"Francisco, home\">' + wm('Francisco') + '</a>' +\n      '<div class=\"util\">",
      "      '<a class=\"mark\" href=\"/\" aria-label=\"Francisco, home\">' + wmGold('Francisco') + '</a>' +\n      '<div class=\"util\">")
-_TXT = ("linear-gradient(180deg, rgba(46,27,0,.55) 0%, rgba(46,27,0,0) 38%, rgba(255,243,200,0) 62%, rgba(255,243,200,.6) 100%), "
-        "url(" + _GOLD + ") center / 330px 100%")
 must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect-ratio: 16 / 10; }\n"
-     "#jf .gold-ink, #jf .hdr nav a, #jf .hdr nav span { background: " + _TXT + "; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }\n"
-     "#jf .hdr nav a { font-weight: 600; transition: filter .2s ease, border-color .18s; }\n"
-     "#jf .hdr nav a:hover, #jf .hdr nav a.on { filter: brightness(1.28); }\n"
-     "#jf .hdr .mark svg { overflow: visible; height: 21px; shape-rendering: geometricPrecision; }\n"
-     "@media (max-width: 760px) { #jf .hdr .mark svg { height: 18px; } }\n"
-     "#jf .hdr .util .pill { background: linear-gradient(100deg, rgba(255,241,194,0) 42%, rgba(255,246,214,.95) 50%, rgba(255,241,194,0) 58%) 100% 0 / 260% 100%, " + _TXT + "; -webkit-background-clip: text; background-clip: text; filter: brightness(1.12) saturate(1.05); }\n"
-     "#jf .hdr .util .pill:hover { background-position: 0 0, center, center; filter: brightness(1.2) drop-shadow(0 6px 10px rgba(201,162,75,.45)); }\n"
-     "@media (max-width: 760px) { #jf .hdr.open nav a { background: none; -webkit-text-fill-color: currentColor; color: #f4efe6; filter: none; } }\n")
+     "#jf .hdr .mark svg { overflow: visible; shape-rendering: geometricPrecision; }\n")
 
 # 42. About photo grid: four of his new photos in (35mm street shot, half-marathon medals, craft night, campsite),
 #     four old ones out (race sign, sponsor backdrop, race selfie, second loaf). Kept: one loaf, the mirror portrait, the mural.
