@@ -1182,6 +1182,14 @@ must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect
      "#jf .mosaic .ph { break-inside: avoid; margin-bottom: 20px; }\n"
      "#jf .mosaic .ph .fig { margin-bottom: 0; }\n"
      "#jf .mosaic .ph p { margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted); text-wrap: pretty; }\n")
+# 44. About grid: orange studio portrait (edges blended) replaces the mirror shot, bread photo out,
+#     three even columns with the same 20px gap both ways.
+must("['image-292adf2e-14c1-4493-a0db-c740095bbefb.jpg', 137, 183], ['" + _AB + "race_medals.jpg', 953, 1271], ['" + _AB + "craft_night.jpg', 1600, 900], ['image-89aa6316-11ed-4723-b1c1-0ee300d65e00.jpg', 106, 122], ",
+     "['" + _AB + "portrait_orange.jpg', 1600, 1200], ['" + _AB + "race_medals.jpg', 953, 1271], ['" + _AB + "craft_night.jpg', 1600, 900], ")
+must("'Holding a print over my own face.', ", "'Headshot day at DAAP, 2025.', ")
+must("'Hand-turkey night.', 'Sourdough. A habit since 2020.', ", "'Hand-turkey night.', ")
+must("#jf .mosaic .ph { break-inside: avoid; margin-bottom: 20px; }",
+     "#jf .mosaic { columns: 3 240px; column-gap: 20px; }\n#jf .mosaic .ph { break-inside: avoid; margin-bottom: 20px; }")
 
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
