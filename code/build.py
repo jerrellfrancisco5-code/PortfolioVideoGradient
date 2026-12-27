@@ -1162,6 +1162,12 @@ must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect
      "#jf .hdr .util .pill:hover { background-position: 0 0, center, center; filter: brightness(1.2) drop-shadow(0 6px 10px rgba(201,162,75,.45)); }\n"
      "@media (max-width: 760px) { #jf .hdr.open nav a { background: none; -webkit-text-fill-color: currentColor; color: #f4efe6; filter: none; } }\n")
 
+# 42. About photo grid: four of his new photos in (35mm street shot, half-marathon medals, craft night, campsite),
+#     four old ones out (race sign, sponsor backdrop, race selfie, second loaf). Kept: one loaf, the mirror portrait, the mural.
+_AB = 'https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/assets/about/'
+must("photos: [['image-89aa6316-11ed-4723-b1c1-0ee300d65e00.jpg', 106, 122], ['image-8d853903-0b14-4595-870f-474e6f909482.png', 132, 235], ['image-22ffd258-9b16-4340-806d-c45b03c7c7a9.png', 112, 136], ['image-cf8fe898-9435-4515-84f3-0002a2371bad.jpg', 99, 67], ['image-292adf2e-14c1-4493-a0db-c740095bbefb.jpg', 137, 183], ['image-5f60718e-8655-477f-9cfa-4c1dff557ef7.jpg', 131, 146], ['image-7e87e329-eac0-479d-86ad-c2ef9142ac6f.jpg', 86, 86]],",
+     "photos: [['" + _AB + "film_walk.jpg', 1565, 1037], ['image-292adf2e-14c1-4493-a0db-c740095bbefb.jpg', 137, 183], ['" + _AB + "race_medals.jpg', 953, 1271], ['" + _AB + "craft_night.jpg', 1600, 900], ['image-89aa6316-11ed-4723-b1c1-0ee300d65e00.jpg', 106, 122], ['" + _AB + "camp_masks.jpg', 930, 746], ['image-7e87e329-eac0-479d-86ad-c2ef9142ac6f.jpg', 86, 86]],")
+
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
 print('wrote', name, len(out), 'chars (+%d)' % (len(out) - len(src)))
