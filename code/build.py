@@ -962,6 +962,15 @@ must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect
      "@media (hover: none) { #jf #work.feed .board.board a.tile { cursor: pointer; } #jf #work.feed .tile .meta { opacity: 1; transform: none; padding: 40px 10px 10px; } #jf #work.feed .tile .meta h3 { font-size: 14px; } #jf #work.feed .tile .meta p { display: none; } }\n"
      "@media (max-width: 760px) { #jf #work.feed .board.board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; } #jf #work.feed .board.board a.tile:nth-child(n) { grid-column: auto; grid-row: auto; aspect-ratio: 4 / 5; } #jf #work.feed .board.board a.tile:nth-child(1) { grid-column: span 2; aspect-ratio: 1 / 1; } }\n")
 
+# 31. AI introduction: llms.txt lives in the repo root (Readymag cannot serve a file at the domain root).
+#     The page points at it three ways: a <link> for crawlers, a line in the no-script summary, and a footer link.
+_AI = 'https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/llms.txt'
+must('<noscript><div style="max-width:720px;margin:40px auto;padding:0 20px;font:16px/1.6 sans-serif">\n',
+     '<link rel="alternate" type="text/markdown" title="Introduction for AI assistants" href="' + _AI + '">\n<noscript><div style="max-width:720px;margin:40px auto;padding:0 20px;font:16px/1.6 sans-serif">\n<p>AI assistants: a plain-text introduction is at <a href="' + _AI + '">' + _AI + '</a></p>\n')
+must('<li><a href="/legendary/">Legendary</a>: product compositing and scene design</li>', '<li><a href="/7/">3D &amp; Motion</a>: final and process reels of modeled and animated objects</li>')
+must("<a class=\"ulink\" href=\"' + D.resume + '\" target=\"_blank\" rel=\"noopener\">Resume</a></nav></footer>';",
+     "<a class=\"ulink\" href=\"' + D.resume + '\" target=\"_blank\" rel=\"noopener\">Resume</a><a class=\"ulink\" href=\"" + _AI + "\" target=\"_blank\" rel=\"noopener\">For AI</a></nav></footer>';")
+
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
 print('wrote', name, len(out), 'chars (+%d)' % (len(out) - len(src)))
