@@ -1101,6 +1101,39 @@ must("""      '<section class="sec"><div class="head-row"><div><div class="eyebr
 must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect-ratio: 16 / 10; }\n"
      "#jf .hero .scrim { background: radial-gradient(ellipse 62% 44% at 50% 36%, rgba(0,0,0,0) 0%, rgba(0,0,0,.12) 38%, rgba(0,0,0,.5) 68%, rgba(0,0,0,.86) 100%), linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 52%, rgba(0,0,0,.7) 70%, #000 100%); }\n")
 
+# 40. Visual Response is no longer framed as a project. It is "Key Art & Posters": a title, one line, then straight into
+#     the work in the same tight grid as the home page. No case-study text. Posters open full size in the lightbox.
+must("      uri: '13', name: 'Visual Response',", "      uri: '13', name: 'Key Art & Posters',")
+must("      title: 'Visual Response',\n      category: 'Poster & key art design',", "      title: 'Key Art & Posters',\n      category: 'Poster design · Key art · Compositing · Typography',")
+must("<li>Visual Response: an ongoing poster and key art series</li>", "<li><a href=\"/13/\">Key Art &amp; Posters</a>: poster design and key art</li>")
+must("  function project(k) {\n    if (P[k].wall || P[k].items) return reelPage(k);\n",
+     "  function keyArtPage(k) {\n"
+     "    var p = P[k], idx = ORDER.indexOf(k), nk = ORDER[(idx + 1) % ORDER.length], np = P[nk], all = [];\n"
+     "    VR_ROWS.forEach(function (row) { row.forEach(function (i) { all.push(i); }); });\n"
+     "    var out = '<div class=\"page\"><main class=\"card ka\"><div class=\"wrap\">';\n"
+     "    out += '<section class=\"cs-head\"><div class=\"metarow\"><a class=\"eyebrow\" href=\"/work\">Work</a><span class=\"eyebrow\" style=\"color:var(--muted)\">/</span><span class=\"eyebrow\">' + esc(p.eyebrow) + '</span><span class=\"rule\"></span><span class=\"idx\">' + (idx + 1 < 10 ? '0' : '') + (idx + 1) + ' / ' + ORDER.length + '</span></div>' +\n"
+     "      '<h1 class=\"display\">' + esc(p.title) + '</h1><p class=\"category\">' + esc(p.category) + '</p></section>';\n"
+     "    out += '<section class=\"ka-grid\">' + all.map(function (i) { var f = ('0' + i).slice(-2), cut = i === 27, x = cut ? '.png' : '.jpg';\n"
+     "      return '<figure class=\"fig' + (cut ? ' cut' : '') + '\" data-lb=\"' + VR_BASE + f + '_full' + x + '\"><img src=\"' + VR_BASE + f + x + '\" alt=\"Poster: ' + esc(VR_NAMES[i]) + '\" width=\"1200\" height=\"1600\" loading=\"lazy\" decoding=\"async\"><figcaption>' + esc(VR_NAMES[i]) + '</figcaption></figure>'; }).join('') + '</section>';\n"
+     "    out += '<a class=\"next\" href=\"' + href(nk) + '\">' + img(np.heroImg || np.cover, '', '(max-width: 760px) 100vw, 1240px', '', false, np.heroImg ? null : np.focus) + '<div><div class=\"eyebrow\">Next project</div><h2>' + esc(np.name) + '</h2></div><span class=\"round\" aria-hidden=\"true\">' + ARROW + '</span></a>';\n"
+     "    out += closer(p.cta || \"Like what you see? Let's talk.\", true) + '</div></main></div>';\n"
+     "    return out;\n"
+     "  }\n"
+     "  function project(k) {\n    if (k === 'vr') return keyArtPage(k);\n    if (P[k].wall || P[k].items) return reelPage(k);\n")
+must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect-ratio: 16 / 10; }\n"
+     "#jf .ka .cs-head { padding-bottom: clamp(24px,3vw,40px); }\n"
+     "#jf .ka-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-bottom: clamp(40px,6vw,88px); }\n"
+     "#jf .ka-grid .fig { margin: 0; aspect-ratio: 3 / 4; border-radius: 0; background: #0b0b0b; overflow: hidden; transition: opacity .35s ease; }\n"
+     "#jf .ka-grid .fig.cut { background: none; }\n"
+     "#jf .ka-grid .fig img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.2,.7,.2,1); }\n"
+     "#jf .ka-grid .fig.cut img { object-fit: contain; }\n"
+     "#jf .ka-grid .fig:hover img { transform: scale(1.04); }\n"
+     "#jf .ka-grid:hover .fig:not(:hover) { opacity: .42; }\n"
+     "#jf .ka-grid figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 12px 10px; font: 600 11px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.78)); opacity: 0; transition: opacity .25s ease; pointer-events: none; }\n"
+     "#jf .ka-grid .fig:hover figcaption { opacity: 1; }\n"
+     "@media (max-width: 1000px) { #jf .ka-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }\n"
+     "@media (max-width: 760px) { #jf .ka-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; } }\n")
+
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
 print('wrote', name, len(out), 'chars (+%d)' % (len(out) - len(src)))
