@@ -788,9 +788,10 @@ _a = out.index("      '<section class=\"statement on-dark rv\" aria-label=\"Stat
 _b = out.index("+ '</p>' +\n", _a) + len("+ '</p>' +\n")
 out = out[:_a] + "      '<section class=\"statement logos on-dark rv\" aria-label=\"Clients\">' +\n" + out[_b:]
 must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n",
-     "#jf .tile .cover { aspect-ratio: 16 / 10; }\n#jf .statement.logos.logos { --bleed: calc((100vw - min(100vw - 4 * var(--inset), max(1240px, 68vw))) / 2 + clamp(18px, 4vw, 56px)); background: none; box-shadow: none; border-radius: 0; padding: 0; margin-inline: calc(-1 * var(--bleed)); }\n#jf .statement.logos .marquee { margin: 0; border-top: 0; padding-block: clamp(18px, 2.2vw, 30px); }\n#jf .statement.logos .marquee .logo { background-image: none !important; background-color: var(--gold-ink); opacity: 1; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: auto 100%; mask-size: auto 100%; -webkit-mask-position: calc(var(--lh) * var(--x) / var(--sh) * -1) 0; mask-position: calc(var(--lh) * var(--x) / var(--sh) * -1) 0; }\n")
-# the logos are drawn as a mask so they can take one flat color: the same gold as the "Cincinnati, OH · Remote" label
-must('\';background-image:url(\' + stripUrl + \')" role="img"', '\';background-image:url(\' + stripUrl + \');-webkit-mask-image:url(\' + stripUrl + \');mask-image:url(\' + stripUrl + \')" role="img"')
+     "#jf .tile .cover { aspect-ratio: 16 / 10; }\n#jf .statement.logos.logos { --bleed: calc((100vw - min(100vw - 4 * var(--inset), max(1240px, 68vw))) / 2 + clamp(18px, 4vw, 56px)); background: none; box-shadow: none; border-radius: 0; padding: 0; margin-inline: calc(-1 * var(--bleed)); }\n#jf .statement.logos .marquee { margin: 0; border-top: 0; padding-block: clamp(18px, 2.2vw, 30px); }\n#jf .statement.logos .marquee .logo { filter: url(#jf-gold); opacity: 1; }\n")
+# the logos take one flat color, the same gold as the "Cincinnati, OH · Remote" label, through a small SVG filter
+# (a CSS mask was tried first and failed on the live domain: the image CDN doesn't allow cross-origin masks)
+must("'<div class=\"marquee\" aria-label=\"Clients\">", "'<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\"><filter id=\"jf-gold\" color-interpolation-filters=\"sRGB\"><feFlood flood-color=\"#8a6a2c\"/><feComposite in2=\"SourceAlpha\" operator=\"in\"/></filter></svg><div class=\"marquee\" aria-label=\"Clients\">")
 
 # 24. home: the "Selected work" carousel and "The full board" heading are removed. With seven projects a second menu
 #     isn't needed; the page goes from the client logos straight into the board, strongest visuals first.
