@@ -1190,6 +1190,9 @@ must("'Holding a print over my own face.', ", "'Headshot day at DAAP, 2025.', ")
 must("'Hand-turkey night.', 'Sourdough. A habit since 2020.', ", "'Hand-turkey night.', ")
 must("#jf .mosaic .ph { break-inside: avoid; margin-bottom: 20px; }",
      "#jf .mosaic { columns: 3 240px; column-gap: 20px; }\n#jf .mosaic .ph { break-inside: avoid; margin-bottom: 20px; }")
+# 45. Space above the contact band on every page, so the last row of content never sits against the red.
+must("#jf .closer.sp { margin-top: clamp(56px, 8vw, 112px); }",
+     "#jf .closer, #jf .closer.sp { margin-top: clamp(64px, 8vw, 120px); }")
 
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
