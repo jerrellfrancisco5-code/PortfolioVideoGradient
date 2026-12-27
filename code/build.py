@@ -976,11 +976,60 @@ must("<a class=\"ulink\" href=\"' + D.resume + '\" target=\"_blank\" rel=\"noope
 _B = 'https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/assets/cans/'
 for _n, _c in (('hermetic', 1), ('absurdist', 4), ('stoic', 7), ('nihilist', 10)):
     must('              ["img", "' + _B + 'poster_' + _n + '.jpg", 1200, 1800, ' + str(_c) + ', 1, 3, 5, "", ""],\n', '')
-must('              ["img", "' + _B + 'column.jpg", 1400, 1867, 1, 6, 6, 8, "", ""],', '              ["img", "' + _B + 'column.jpg", 1400, 1867, 1, 1, 6, 8, "", ""],')
-must('              ["img", "' + _B + 'fourpack.jpg", 1400, 1750, 7, 6, 6, 8, "", ""],', '              ["img", "' + _B + 'fourpack.jpg", 1400, 1750, 7, 1, 6, 8, "", ""],')
-must('              ["img", "' + _B + 'billboard.jpg", 1920, 1080, 1, 14, 12, 7, "", ""]\n            ]', '              ["img", "' + _B + 'billboard.jpg", 1920, 1080, 1, 9, 12, 7, "", ""]\n            ]')
-must('          mosaic: {\n            rows: 20,\n            tiles: [\n              ["img", "' + _B + 'column.jpg"', '          mosaic: {\n            rows: 15,\n            tiles: [\n              ["img", "' + _B + 'column.jpg"')
-must('          sub: "Posters, out-of-home and a four-pack",', '          sub: "Out-of-home and a four-pack",')
+must('              ["img", "' + _B + 'column.jpg", 1400, 1867, 1, 6, 6, 8, "", ""],\n', '')   # the advertising column is out too
+must('              ["img", "' + _B + 'fourpack.jpg", 1400, 1750, 7, 6, 6, 8, "", ""],\n', '')   # and the four-pack
+must('              ["img", "' + _B + 'billboard.jpg", 1920, 1080, 1, 14, 12, 7, "", ""]\n            ]', '              ["img", "' + _B + 'billboard.jpg", 1920, 1080, 1, 1, 12, 7, "", ""]\n            ]')
+must('          mosaic: {\n            rows: 20,\n            tiles: [\n              ["img", "' + _B + 'billboard.jpg"', '          mosaic: {\n            rows: 7,\n            tiles: [\n              ["img", "' + _B + 'billboard.jpg"')
+must('          sub: "Posters, out-of-home and a four-pack",', '          sub: "Out-of-home",')
+must(", an advertising column wrapped with the four posters and a dark ring-carrier four-pack.", ".")
+#     Philosophy Cans, "The cans": the Stoic can on a stack of books is out; the tiles around it are re-fitted so there is no hole.
+must('              ["img", "' + _B + 'still_interior.jpg", 1200, 1500, 10, 31, 3, 4, "", ""],\n', '')
+must('              ["img", "' + _B + 'hero_nihilist.jpg", 1200, 1500, 1, 31, 3, 4, "", ""],', '              ["img", "' + _B + 'hero_nihilist.jpg", 1200, 1500, 1, 31, 3, 8, "", ""],')
+must('              ["loop", "' + _B + 'loops/loop_wave.mp4", 960, 1200, 4, 31, 6, 8, "", ""],', '              ["loop", "' + _B + 'loops/loop_wave.mp4", 960, 1200, 4, 31, 5, 8, "", ""],')
+must('              ["img", "' + _B + 'still_cluster.jpg", 1600, 900, 10, 35, 3, 4, "", ""],', '              ["img", "' + _B + 'still_cluster.jpg", 1600, 900, 9, 31, 4, 4, "", ""],')
+must("a field of lids, diagonal rows, a cluster, a can on a stack of books.", "a field of lids, diagonal rows, a cluster.")
+#     Philosophy Cans hero: the "Crack open a worldview" banner is replaced by the overhead field of can tops.
+must('      heroImg: ["' + _B + 'banner.jpg", 1920, 1080],', '      heroImg: ["' + _B + 'hero_lids.jpg", 2400, 1350],')
+must('              ["img", "' + _B + 'still_lids.jpg", 1600, 1600, 1, 35, 3, 4, "", ""],', '              ["img", "' + _B + 'still_ledge.jpg", 1600, 900, 9, 35, 4, 4, "", ""],')   # the lids are the hero now; this slot takes the unused sunset line-up
+#     Philosophy Cans, "The brand book": the book is what he wants a recruiter or client to see, so it leads the page and
+#     shows its pages whole: the cover, the four worlds, then colour, type and the wrap. (The crop-to-grid cover is gone.)
+_BP = _B + 'bookpages/'
+must("""          mosaic: {
+            rows: 10,
+            tiles: [
+              ["img", \"""" + _BP + """book_cover.jpg", 1440, 1526, 1, 1, 12, 10, "50% 0%", ""]
+            ]
+          }
+""", """          media: [[\"""" + _BP + """book_cover.jpg", 1440, 1526]],
+          pair: [[\"""" + _BP + """book_hermetic.jpg", 1440, 869], [\"""" + _BP + """book_absurdist.jpg", 1440, 869]],
+          pair2: [[\"""" + _BP + """book_stoic.jpg", 1440, 869], [\"""" + _BP + """book_nihilist.jpg", 1440, 869]],
+          trio: [[\"""" + _BP + """book_color.jpg", 1440, 1654], [\"""" + _BP + """book_type.jpg", 1440, 1626], [\"""" + _BP + """book_wrap.jpg", 1440, 1335]]
+""")
+must("  var P = D.projects, ORDER = D.order;\n", "  var P = D.projects, ORDER = D.order;\n  (function () { var s = P.cans && P.cans.sections; if (!s) return; for (var i = 0; i < s.length; i++) if (s[i].title === 'The brand book') { s.unshift(s.splice(i, 1)[0]); break; } })();\n")
+must("The campaign takes one line per can and gives it room. Each poster is the affirmation in the world's color with the can standing in it: YOU ARE", "The campaign takes one line per can and gives it room: YOU ARE")
+
+# 33. Philosophy Cans labels shown whole: the four flat labels were being cropped to fit the grid. They now sit two-up at
+#     their own proportions with square corners. And every page sits on black, not only the home page and 3D & Motion.
+_B2 = 'https://raw.githubusercontent.com/jerrellfrancisco5-code/PortfolioVideoGradient/main/assets/cans/'
+must('''          mosaic: {
+            rows: 10,
+            tiles: [
+              ["img", "''' + _B2 + '''label_hermetic.jpg", 1600, 1162, 1, 1, 6, 5, "", ""],
+              ["img", "''' + _B2 + '''label_absurdist.jpg", 1600, 1162, 7, 1, 6, 5, "", ""],
+              ["img", "''' + _B2 + '''label_stoic.jpg", 1600, 1162, 1, 6, 6, 5, "", ""],
+              ["img", "''' + _B2 + '''label_nihilist.jpg", 1600, 1162, 7, 6, 6, 5, "", ""]
+            ]
+          }
+''', '''          pair: [["''' + _B2 + '''label_hermetic.jpg", 1600, 1162], ["''' + _B2 + '''label_absurdist.jpg", 1600, 1162]],
+          pair2: [["''' + _B2 + '''label_stoic.jpg", 1600, 1162], ["''' + _B2 + '''label_nihilist.jpg", 1600, 1162]]
+''')
+must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect-ratio: 16 / 10; }\n"
+     "#jf .card { background: #000; color: #f4efe6; --ink: #f4efe6; --paper: #000; --muted: rgba(244,239,230,.62); --line: rgba(244,239,230,.16); --gold-ink: #c9a24b; box-shadow: none; }\n"
+     "#jf .card .fig { border-radius: 0; background: #0b0b0b; }\n"
+     "#jf .card .outcome { background: #0d0d0d; color: #f4efe6; box-shadow: inset 0 0 0 1px rgba(244,239,230,.12); border-radius: 0; }\n"
+     "#jf .card .statement { background: none; color: #f4efe6; }\n"
+     "#jf .card .closer, #jf .card .next, #jf .card .on-dark { --paper: #f7f0ea; --paper-muted: rgba(247,240,234,.7); }\n"
+     "#jf .card .tile .meta { --ink: #15120f; --muted: rgba(21,18,15,.64); }\n")
 
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
