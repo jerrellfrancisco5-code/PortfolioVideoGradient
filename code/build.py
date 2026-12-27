@@ -1098,6 +1098,9 @@ must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect
      "#jf .card .fig:has(img[src*=\"/itw/flag_\"]) { background: #8f8c86; }\n"
      "#jf .lb img[src*=\"/itw/flag_\"] { background: #8f8c86; }\n")
 
+# 38. About page: the "Selected work / Start with these." block of project cards is out.
+must("""      '<section class="sec"><div class="head-row"><div><div class="eyebrow">Selected work</div><h2 class="h2">Start with these.</h2></div><a class="pill ghost" href="/work">All work <span class="arr">→</span></a></div><div class="board">' + ['snow', 'itw', 'levain', 'legendary'].map(function (k) { return tile(k, '(max-width: 760px) 100vw, 1240px'); }).join('') + '</div></section>' +\n""", "")
+
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
 print('wrote', name, len(out), 'chars (+%d)' % (len(out) - len(src)))

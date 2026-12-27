@@ -1166,7 +1166,6 @@ window.JF_DATA = {
       '<dl class="facts" style="margin-top:36px"><div><dt>Worked at</dt><dd>' + esc(a.places.join(' · ')) + '</dd></div><div><dt>Brands</dt><dd>' + esc(a.clients) + '</dd></div><div><dt>Based in</dt><dd>Cincinnati, Ohio · open to remote and on-site</dd></div></dl></div>' +
       '<div class="body rv" style="font-size:clamp(17px,1.35vw,19px)">' + a.body.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div></section>' +
       '<section class="mosaic">' + a.photos.map(function (x) { return fig(x, 'Life outside the studio: running, baking and Cincinnati', '(max-width: 760px) 50vw, 300px'); }).join('') + '</section>' +
-      '<section class="sec"><div class="head-row"><div><div class="eyebrow">Selected work</div><h2 class="h2">Start with these.</h2></div><a class="pill ghost" href="/work">All work <span class="arr">→</span></a></div><div class="board">' + ['snow', 'itw', 'levain', 'legendary'].map(function (k) { return tile(k, '(max-width: 760px) 100vw, 1240px'); }).join('') + '</div></section>' +
       closer() + '</div></main></div>';
   }
 
