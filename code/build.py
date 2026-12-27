@@ -1047,6 +1047,10 @@ must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect
      "#jf .hdr .util .pill:hover { background-position: 0 0; transform: translateY(-2px); filter: drop-shadow(0 6px 10px rgba(201,162,75,.45)); }\n"
      "#jf .spacer { height: 68vh; }\n")
 
+# 36. Visual Response: "Her Pistol Go" is out of the archive (27 posters).
+must("[13], [4, 5, 11], [14, 20, 6, 27]", "[13], [4, 5], [14, 20, 6, 27]")
+must('<span class="idx">28 posters</span></div><div class="vrg">', '<span class="idx">27 posters</span></div><div class="vrg">')
+
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
 print('wrote', name, len(out), 'chars (+%d)' % (len(out) - len(src)))
