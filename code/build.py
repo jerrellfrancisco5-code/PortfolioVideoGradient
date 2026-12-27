@@ -870,7 +870,7 @@ out = out.replace(_t.group(0), '  var THREAD = {"cans": "#651216", "snow": "#301
 # 29. "3D & Motion" is a menu, top to bottom: one block per project, labelled, with its vertical cuts side by side
 #     (final next to process). Each project also has its own page for the story of how it was made: its cuts, then its
 #     stills. Stills are finished frames only. The projects borrow unlinked Readymag page slots (/8/ /9/ /10/ /5/).
-#     Pretty Wings is out (his cut, 27 Dec). The Seed of Life coins are held back until they are re-rendered (some coins pass through the floor).
+#     Pretty Wings and Run It Back are out (his cuts, 27 Dec). The Seed of Life coins are held back until they are re-rendered (some coins pass through the floor).
 _D3 = {"zoe_fish": [1080, 1920], "zoe_snake": [1080, 1920], "st_zoe_a": [1080, 1920], "st_zoe_c": [1080, 1920], "record_wide": [1920, 1080], "record_frames": [2400, 711],
        "wheel_final": [1080, 1350], "st_wheel_b": [1080, 1920], "st_wheel_c": [1080, 1920], "rib_coin": [1080, 1080], "rib_macro": [1080, 1080]}
 def T3(n): return [BASE + '3d/' + n + '.jpg'] + _D3[n]
@@ -888,15 +888,13 @@ SUBS = {
     'wheel': SUB('10', 'We Ride', 'A wheel drawn from Seed of Life geometry', 'wheel_final',
                  [V3('Final cut', 'wheel_final'), V3('Process', 'wheel_process')],
                  [[W3('wheel_final', 'Chrome'), W3('st_wheel_b', 'Profile'), W3('st_wheel_c', 'Rim')]]),
-    'rib': SUB('5', 'Run It Back', 'A struck gold coin', 'rib_coin', [],
-               [[W3('rib_coin', 'Coin'), W3('rib_macro', 'Macro')]]),
 }
 THREED = {
     'focus': '50% 42%', 'uri': '7', 'name': '3D & Motion', 'eyebrow': 'Independent · 2026',
     'title': '3D & Motion', 'category': 'Modeling · Look development · Lighting · Animation',
     'cardTitle': '3D Modeling & Animation', 'cardEyebrow': 'Independent · 2026',
     'cover': T3('zoe_fish'), 'heroImg': T3('record_wide'), 'accent': '#c9a24b', 'noHero': True,
-    'items': ['zoe', 'wheel', 'rib'],
+    'items': ['zoe', 'wheel'],
     'cta': "Need something built in 3D? Let's talk.",
 }
 _subs = ''.join("\n    " + k + ": " + js(v, 2).replace('"noHero": true', 'noHero: true') + "," for k, v in SUBS.items())
