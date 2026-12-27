@@ -802,10 +802,11 @@ _a = out.index("      '<section class=\"sec\" id=\"work\"><div class=\"head-row\
 _b = out.index("<h2 class=\"h2\">The full board.</h2></div></div><div class=\"board\">", _a) + len("<h2 class=\"h2\">The full board.</h2></div></div>")
 out = out[:_a] + "      '<section class=\"sec\" id=\"work\">" + out[_b:]
 
-# 25. project cards: square corners, and on the board each project is one full-width card (the width of the old pair), stacked.
+# 25. project cards: square corners (card, cover, the Case study button and its gold pin), and on the board each project is one full-width card (the width of the old pair), stacked.
 CARD_CSS = """
 /* ---- board: one full-width card per project, sharp corners ---- */
 #jf a.tile.tile.tile, #jf a.tile.tile .cover { border-radius: 0; }
+#jf a.tile.tile .meta .cta, #jf a.tile.tile .meta .cta .sq, #jf a.tile.tile:hover .meta .cta .sq { border-radius: 0; }
 #jf .board.board.board { grid-template-columns: 1fr; gap: clamp(26px, 3vw, 44px); }
 #jf .board.board a.tile .cover { aspect-ratio: 2 / 1; }
 @media (max-width: 760px) { #jf .board.board a.tile .cover { aspect-ratio: 4 / 3; } }
