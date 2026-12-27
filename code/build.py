@@ -1041,7 +1041,7 @@ must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect
 #     the home card rides higher so it shows on load; the "Scroll" cue is gone.
 must("<div class=\"cue\">Scroll<i></i></div>", "")
 must("#jf .tile .cover { aspect-ratio: 16 / 10; }\n", "#jf .tile .cover { aspect-ratio: 16 / 10; }\n"
-     "#jf .hdr { background: #000; box-shadow: 0 1px 0 rgba(244,239,230,.10); --ink: #f4efe6; --gold-ink: #c9a24b; --gold-mark: #c9a24b; --white: #000; --paper: #000; --line: rgba(244,239,230,.16); }\n"
+     "#jf .hdr { background: #000; box-shadow: none; border: 0; --ink: #f4efe6; --gold-ink: #c9a24b; --gold-mark: #c9a24b; --white: #000; --paper: #000; --line: rgba(244,239,230,.16); }\n"
      "#jf .hdr nav, #jf .hdr.open nav { background-color: #000; }\n"
      "#jf .hdr .util .pill { height: auto; padding: 6px 2px; border: 0; border-radius: 0; background: linear-gradient(100deg, #c9a24b 0%, #c9a24b 42%, #fff1c2 50%, #c9a24b 58%, #c9a24b 100%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; font-weight: 700; letter-spacing: .14em; transition: background-position .9s cubic-bezier(.22,.61,.36,1), transform .25s ease-out, filter .25s ease-out; }\n"
      "#jf .hdr .util .pill:hover { background-position: 0 0; transform: translateY(-2px); filter: drop-shadow(0 6px 10px rgba(201,162,75,.45)); }\n"
