@@ -1203,6 +1203,12 @@ must("return '<div class=\"ph\">' + fig(x, n || 'Life outside the studio: runnin
      "return '<div class=\"ph\">' + (x[3] === 'loop' ? '<div class=\"fig vid\" style=\"cursor:auto;aspect-ratio:' + x[1] + ' / ' + x[2] + '\"><video autoplay muted loop playsinline preload=\"metadata\" poster=\"' + x[4] + '\" src=\"' + x[0] + '\" width=\"' + x[1] + '\" height=\"' + x[2] + '\" style=\"width:100%;height:100%;object-fit:cover;display:block\" aria-label=\"' + esc(n || 'Cincinnati from the air') + ', silent loop\"></video></div>' : fig(x, n || 'Life outside the studio: running, baking and Cincinnati', '(max-width: 760px) 50vw, 300px')) + (n ? ")
 # 48. Philosophy Cans hero: lids re-rendered packed tight (no gaps) with new studio lighting.
 must('cans/hero_lids.jpg", 2400, 1350]', 'cans/hero_lids_tight.jpg", 2400, 1350]', out.count('cans/hero_lids.jpg", 2400, 1350]'))
+# 49. Header: nav links, wordmark and Resume in white (his call, 30 Dec). Resume keeps its lift; the sheen on hover is gold.
+must("#jf .hdr { background: #000; box-shadow: none; border: 0; --ink: #f4efe6; --gold-ink: #c9a24b; --gold-mark: #c9a24b;",
+     "#jf .hdr { background: #000; box-shadow: none; border: 0; --ink: #f4efe6; --gold-ink: #fff; --gold-mark: #fff;")
+must("background: linear-gradient(100deg, #c9a24b 0%, #c9a24b 42%, #fff1c2 50%, #c9a24b 58%, #c9a24b 100%) 100% 0 / 260% 100%;",
+     "background: linear-gradient(100deg, #fff 0%, #fff 42%, #c9a24b 50%, #fff 58%, #fff 100%) 100% 0 / 260% 100%;")
+must("filter: drop-shadow(0 6px 10px rgba(201,162,75,.45)); }", "filter: drop-shadow(0 6px 10px rgba(255,255,255,.35)); }")
 
 name = '1_PASTE_INTO_After_body_WITH_NEW_CASE_STUDIES.html' if '--live' in sys.argv else '_preview_code.html'
 open(os.path.join(HERE, name), 'w', encoding='utf-8').write(out)
